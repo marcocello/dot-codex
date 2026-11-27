@@ -1,0 +1,4 @@
+interface:
+  display_name: "HARNESS | Review Interactions"
+  short_description: "Assess harness performance from interaction evidence"
+  default_prompt: "Use $harness-review-interactions to assess harness performance from one or more interaction paths."

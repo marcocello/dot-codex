@@ -32,4 +32,4 @@ Run these commands with this checkout selected as `CODEX_HOME`. Credentials and 
 
 The sibling `secondbrain` repository owns personal knowledge skills, context services, gateways, Docker and remote setup. Its launcher uses a private Codex profile. Coding installation does not require or activate that runtime.
 
-Private research, analysis, presentations and exports default to `${OBSIDIAN_VAULT:-$HOME/ObsidianVault}/Dot-codex/`, preserving existing topic folders. Acceptance contracts, reusable source assets and product documentation stay in their repositories. Existing local deliverables were moved with a private manifest in the vault; they are not public source.
+Deliverables and their assets default to the project folder, or to `~/Library/CloudStorage/OneDrive-Personal/Workbench` when they do not belong to a project or contain private material that does not belong in a public repository. Preserve existing topic folders. Acceptance contracts, reusable source assets and product documentation stay in their repositories.

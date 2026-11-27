@@ -1,0 +1,15 @@
+# Adapt to the framework and hosting mode. A manual run deploys externally.
+trigger: none
+pr: none
+pool:
+  vmImage: ubuntu-latest
+steps:
+  - checkout: self
+  - task: AzureStaticWebApp@0
+    displayName: Build and deploy frontend
+    inputs:
+      workingDirectory: $(System.DefaultWorkingDirectory)/REPLACE_FRONTEND_PATH
+      app_location: '.'
+      api_location: ''
+      output_location: REPLACE_BUILD_OUTPUT
+      azure_static_web_apps_api_token: $(staticWebAppDeploymentToken)

@@ -38,8 +38,8 @@ Apply the kernel's end-to-end journey to the operator's setup: connect the start
 3. Inspect tool availability relevant to the proof: PATH, repo scripts, Makefiles, package scripts, Docker files, local apps/connectors, browser automation, database clients, and cloud CLIs named by docs or proof.
 4. Load only the relevant sections of [stack-reference.md](references/stack-reference.md).
 5. Prepare the minimum environment needed for the current task.
-6. Create or update root `.gitignore` when missing or clearly incomplete. Use the whitelist pattern from the stack reference; do not generate a blacklist-only ignore file.
-7. For authorized preparation of a runnable application, create or update `.vscode/tasks.json` so the user can start the entire local app with `fullstack`. Preserve working repository/starter tasks and fill only missing parts. Use the bundled generator for the standard task structure and adapt its commands, component paths, dependencies, and readiness signals to the actual runtime. A read-only structure review does not create task files.
+6. Create or update root `.gitignore` when missing or clearly incomplete. Copy the Gitignore Policy template and adapt it to the project; do not generate a blacklist-only ignore file.
+7. For authorized preparation of a runnable application, create or update `.vscode/tasks.json` so the user can start the entire local app from VS Code. Preserve working repository/starter tasks and fill only missing parts. Use the bundled generator for the standard task structure and adapt its commands, component paths, dependencies, and readiness signals to the actual runtime. A read-only structure review does not create task files.
 8. Apply Structure Alignment Check to the reviewed or prepared paths, then run the narrowest repository-native dependency or readiness check needed by the active work. A structure-only review need not install dependencies or start services. Do not run a full suite or gate as a routine setup prerequisite. Repository-required gates remain supporting verification under the coding lifecycle skills, separate from feature proof. Then report:
    - stacks detected
    - files created or changed
@@ -57,6 +57,7 @@ Apply the kernel's end-to-end journey to the operator's setup: connect the start
 - If no setup command is documented, use the ecosystem default from the stack reference.
 - If local toolchains are incomplete, prefer documented containers or devcontainers over installing unrelated global tools.
 - Do not add dependencies for setup convenience unless the task explicitly includes dependency work.
+- For n8n, default new custom workflow code to Python. Keep native nodes and expressions where appropriate, respect explicit language choices and established code, and do not convert existing workflows solely to apply this default. When Python execution is needed, prepare and verify the selected n8n runtime's Python support as part of authorized setup; if unavailable, report the concrete limitation rather than silently switching languages.
 
 ## Repository Files
 
@@ -87,6 +88,7 @@ Use the [layout examples](assets/layouts/README.md) to choose a proportionate st
 - Group environment configuration, private env files and examples, Compose assemblies, and genuinely shared deployment setup, rendering, and smoke helpers under `deployments/`. Keep component-owned installers and diagnostics with their component even when deployment invokes them. Put environment-specific files under `deployments/<environment>/`; a shared Compose base may live directly in `deployments/`. Terraform belongs in `tf/`, Kubernetes manifests in `k8s/`.
 - Keep CI entrypoints only where a selected CI platform requires them. Do not add a platform workflow by default. Existing repository entrypoints may remain when preserving a brownfield layout; propose exact moves before clearing an existing root.
 - Create only requested components, environments, and required files. The tree shows placement, not mandatory empty folders; do not add Terraform, Kubernetes, cloud resources, or a frontend solely to fill it. Environment-only setup does not authorize implementing application behavior.
+- An explicitly selected `app/` layout groups named components under `app/<component>/`; keep each component’s source, configuration, tests, and build files together. Place assemblies in `deployments/` and shared documentation in `docs/`. Update path consumers and preserve local runtime state when relocating an existing project.
 - Explicit user choices and explicitly selected platform requirements take precedence. Preserve existing repository layouts unless the user approves the concrete adoption proposal under Starter Selection or a specific relocation; defaults alone do not authorize moving an existing project.
 - Before relocating existing folders, show the proposed source and destination paths and ask the user for approval. A general environment-preparation request or complaint about layout does not authorize relocation. If the user has already explicitly authorized the specific relocation, proceed without asking again; otherwise continue setup that preserves the current layout while awaiting their answer.
 - Before reporting readiness, verify the selected component paths and documented command working directories as well as dependencies. For a changed `.gitignore`, use `git check-ignore` to verify representative nested source/config files are visible and dependencies, secrets, and generated artifacts remain ignored. A successful dependency check or generic gate alone does not establish those outcomes.
@@ -114,12 +116,14 @@ Terraform assets are separate from the React/FastAPI copier and are not added to
 Root `.gitignore` setup belongs to this skill because it is cross-stack repo hygiene.
 
 - Preserve project-specific rules in an existing `.gitignore`; when creating or updating it for setup, align it with the four-section policy below. Leave unrelated ignore files alone.
-- Use the four-section template in the stack reference. Keep section 1 (`*`) and section 2 (`!*/`) unchanged unless technically unavoidable; explain any necessary exception.
+- Copy [assets/gitignore.template](assets/gitignore.template) to the new root `.gitignore`. For an existing file, preserve project-specific rules. Keep section 1 (`*`) and section 2 (`!*/`) unchanged unless technically unavoidable; explain any necessary exception.
 - Section 3 allows required source/config/docs file types or specific filenames. Do not allow entire trees with `!directory/**`.
 - Section 4 blocks generated, local, secret, and runtime artifacts, including allowed file types inside those directories.
 - Stack/domain skills may require extra paths, but this skill owns the root `.gitignore` update.
 - Never whitelist `.env`, secret-bearing local config, dependency directories, build outputs, caches, uploaded media, or database files.
 - Do not replace a whitelist `.gitignore` with a blacklist-style file.
+
+Tailor sections 3 and 4 to the project before use: add its required source files, manifests, and configuration, then block its generated and sensitive files. Allow `.env` examples only when they contain no credentials; keep real environment files ignored. Verify nested source/config visibility and artifact exclusion with `git check-ignore --no-index`; for an uninitialized project, use a temporary Git repository.
 
 ## VS Code Run Tasks
 
@@ -156,7 +160,12 @@ By default the generator preserves existing labels and adds missing ones. `--rep
 
 Run long-lived dev servers as background tasks with dedicated terminals. The generator and starter track Uvicorn and Vite startup output with background problem matchers. Supply `--backend-ready-pattern` or `--frontend-ready-pattern` for a known custom readiness line, especially when a background task is a sequential dependency or debug prerequisite. An unknown command does not acquire a guessed readiness signal. See [VS Code's task guidance](https://code.visualstudio.com/docs/debugtest/tasks) for background dependency behavior.
 
-Before reporting setup complete, resolve `fullstack` through its dependency labels, confirm each command/cwd and prerequisite order, start the required local services when authorized verification needs them, and check the app through its actual frontend/API entrypoint. Report the task label, local URL, stop action, and any unavailable startup checks. File existence alone does not prove the entire app can run.
+For a Compose-managed stack with a two-task workflow, expose `fullstack:up` and `fullstack:down`. Use `hide: true` for the startup and log tasks. Use the repository's Compose entrypoint for startup, logs, and shutdown so they select the same project and configuration. Verify startup from a fresh checkout without private overrides when the repository treats them as optional.
+
+- Run the detached Compose startup and one dedicated log task per long-lived service in parallel so the terminals open immediately. Keep readiness in the startup task. Each log task should show a waiting message and attach as soon as its container is running. Compose can return successfully with no logs when the container does not yet exist, so use a bounded wait that points to the startup task on timeout.
+- Stop the same services and preserve data volumes. Set `presentation.close: true` for task terminals that should close on exit. Run a fresh start and stop through VS Code when UI access is available. Confirm that the log processes exit and their tabs disappear, and check that pre-existing interactive terminals are still present. Shell checks can verify the log processes but leave the tab behavior unverified.
+
+Before reporting setup complete, resolve the start task through its dependency labels, confirm each command/cwd and prerequisite order, start the required local services when authorized verification needs them, and check the app through its actual frontend/API entrypoint. Report the task label, local URL, stop action, and any unavailable startup checks. File existence alone does not prove the entire app can run.
 
 ## Output Shape
 

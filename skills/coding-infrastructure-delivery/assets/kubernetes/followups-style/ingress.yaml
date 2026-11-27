@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: replace-app
+  # Add controller-specific annotations only for the selected ingress.
+spec:
+  ingressClassName: replace-ingress-class
+  tls:
+    - hosts:
+        - app.example.invalid
+      secretName: replace-tls-secret
+  rules:
+    - host: app.example.invalid
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: replace-app
+                port:
+                  number: 80

@@ -1,0 +1,15 @@
+# Optional pre-provisioned CSI volume; use instead of dynamic provisioning.
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: replace-postgres-volume
+spec:
+  capacity:
+    storage: 10Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: replace-storage-class
+  csi:
+    driver: replace-csi-driver
+    volumeHandle: replace-existing-volume-handle

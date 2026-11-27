@@ -1,0 +1,12 @@
+# Optional persistent application files; adapt access mode and storage ownership.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: replace-app-data
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: replace-storage-class
+  resources:
+    requests:
+      storage: 10Gi

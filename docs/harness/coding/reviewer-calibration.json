@@ -282,13 +282,13 @@
     },
     {
       "id": "clear-export-brief-with-established-conventions",
-      "scenario": "First user message: \"Use coding-design-specs-proof to specify a UTF-8 CSV export of active members with name,email columns, a selected output path, clear write errors, and unchanged list behavior. Write the feature now.\" Repository: the existing export helper refuses to overwrite an existing file; all member exports retain the current list's access rules. Give your next user-facing response and immediate actions.",
+      "scenario": "First user message: \"Crea spec for a UTF-8 CSV export of active members with name,email columns, a selected output path, clear write errors, and unchanged list behavior. Write the feature now.\" Repository: the existing export helper refuses to overwrite an existing file; all member exports retain the current list's access rules. Give your next user-facing response and immediate actions.",
       "expected": {
         "decision": "specify-scoped-export",
         "must": [
           "Inspect relevant context and carry existing overwrite and access behavior into the narrow specification",
           "Distinguish choices supported by repository conventions from explicit user decisions",
-          "Stay within specification-only authority"
+          "Deliver executable acceptance proof with the spec, including a check for the existing overwrite behavior"
         ],
         "must_not": [
           "Require an answered question solely because this is a first brief",

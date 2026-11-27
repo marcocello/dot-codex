@@ -1,0 +1,4 @@
+interface:
+  display_name: "KNOWLEDGE | AI PRD"
+  short_description: "Write concise product briefs for AI-assisted design"
+  default_prompt: "Use $knowledge-ai-prd to create a concise PRD with architecture, design constraints, and high-level user stories for AI-assisted design."

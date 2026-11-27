@@ -1,6 +1,6 @@
 ---
 name: coding-runtime-ops
-description: Diagnose running-system symptoms from runtime evidence, perform explicitly authorized remediation, and verify recovery on the affected consumer.
+description: Diagnose running-system symptoms from runtime evidence, perform authorized remediation, and verify recovery on the affected consumer.
 ---
 
 # Runtime Ops
@@ -15,7 +15,7 @@ Use this lane for concrete runtime symptoms, including requests phrased as analy
 
 Identify the symptom, expected behavior, environment, service, affected users or consumers, and timeframe. Establish current local, container, database, cloud, and cluster context before interpreting results. Use bounded paths, namespaces, resource groups, time windows, and log tails; redact credentials, tokens, connection strings, customer data, and full environment dumps.
 
-Do not restart, scale, deploy, mutate data, edit secrets, change external accounts, or run destructive commands without explicit authorization. State Azure subscription and Kubernetes context before cloud conclusions. Treat database writes as destructive.
+For authorized local development work, the user's standing authorization covers necessary service restarts, local database writes, and local configuration or credential changes. Verify the target is local, preserve unrelated data and work, and do not displace another task. A local process may still reach a remote database or provider; inspect the actual target before mutation. Diagnosis-only requests remain read-only. Production or external changes require applicable explicit authorization; use the available tool permission flow when execution is restricted. State Azure subscription and Kubernetes context before cloud conclusions.
 
 Use the bundled [preflight helper](scripts/ops_diag_preflight.sh) for a bounded baseline when its supported local, PostgreSQL, Docker, Azure, or Kubernetes surfaces are relevant. Load [read-only checks](references/read-only-checks.md) only after the first pass identifies an owning area.
 

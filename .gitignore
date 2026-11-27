@@ -77,5 +77,23 @@ docs/**/vendor/
 /docs/interactions/
 
 # BEGIN skill_inventory.py managed skills
+skills/app-photo-drop/
+skills/bento-slides/
+skills/career-answer-application/
+skills/career-build-profile/
+skills/career-curate-job-sources/
+skills/career-search-jobs/
+skills/knowledge-capture/
+skills/knowledge-keep-or-cringe/
+skills/knowledge-review/
+skills/knowledge-rewrite-natural-message/
+skills/knowledge-think-first-principles/
+skills/knowledge-tool-connect/
+skills/prospecting-linkedin-content-manager/
+skills/prospecting-signal-context-builder/
+skills/prospecting-signal-detector/
 skills/reui/
+skills/secondbrain-review/
+skills/secondbrain-update/
+skills/socratic-tutor/
 # END skill_inventory.py managed skills

@@ -124,7 +124,7 @@ override.tf.json
 *_override.tf.json
 ```
 
-Commit each root's generated `.terraform.lock.hcl`, not a lock copied from a reference project. Do not create tfvars or tfvars examples; configure through locals. Keep the tfvars ignore rules to protect existing local files. Retain other secret/artifact blocks from the stack reference. Verify nested `.tf`, `.tpl`, and lock files are visible with `git check-ignore --no-index`; `.terraform`, state, and plan artifacts must remain ignored. Ignore custom saved-plan filenames too; do not assume every plan has a `.tfplan` suffix.
+Commit each root's generated `.terraform.lock.hcl`, not a lock copied from a reference project. Do not create tfvars or tfvars examples; configure through locals. Keep the tfvars ignore rules to protect existing local files. Retain other secret/artifact blocks from the skill's Gitignore Policy. Verify nested `.tf`, `.tpl`, and lock files are visible with `git check-ignore --no-index`; `.terraform`, state, and plan artifacts must remain ignored. Ignore custom saved-plan filenames too; do not assume every plan has a `.tfplan` suffix.
 
 ## Verify the prepared root
 

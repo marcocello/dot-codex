@@ -1,0 +1,20 @@
+# Adapt paths and service connection. Publishing occurs when manually run.
+trigger: none
+pr: none
+pool:
+  vmImage: ubuntu-latest
+variables:
+  registryConnection: REPLACE_SERVICE_CONNECTION
+  imageName: REPLACE_IMAGE_NAME
+steps:
+  - checkout: self
+  - task: Docker@2
+    displayName: Build and publish container
+    inputs:
+      command: buildAndPush
+      containerRegistry: $(registryConnection)
+      repository: $(imageName)
+      Dockerfile: $(Build.SourcesDirectory)/REPLACE_DOCKERFILE
+      buildContext: $(Build.SourcesDirectory)/REPLACE_BUILD_CONTEXT
+      tags: |
+        $(Build.SourceVersion)

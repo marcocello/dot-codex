@@ -1,0 +1,12 @@
+# Optional dynamically provisioned storage; select an actual storage class and size.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: replace-postgres-data
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: replace-storage-class
+  resources:
+    requests:
+      storage: 10Gi

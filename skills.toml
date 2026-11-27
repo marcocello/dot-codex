@@ -117,3 +117,149 @@ path = "skills-registry-guide"
 name = "coding-privacy-audit"
 kind = "owned"
 path = "coding-privacy-audit"
+
+[[skills]]
+name = "socratic-tutor"
+kind = "git"
+repository = "https://github.com/janestreet/agent_skills.git"
+source_path = "socratic-tutor"
+path = "socratic-tutor"
+
+[[skills]]
+name = "knowledge-ai-prd"
+kind = "owned"
+path = "knowledge-ai-prd"
+
+[[skills]]
+name = "app-photo-drop"
+kind = "git"
+repository = "https://github.com/marcocello/second-brain.git"
+source_path = "skills/app-photo-drop"
+path = "app-photo-drop"
+
+[[skills]]
+name = "bento-slides"
+kind = "git"
+repository = "https://github.com/marcocello/second-brain.git"
+source_path = "skills/bento-slides"
+path = "bento-slides"
+
+[[skills]]
+name = "career-answer-application"
+kind = "git"
+repository = "https://github.com/marcocello/second-brain.git"
+source_path = "skills/career-answer-application"
+path = "career-answer-application"
+
+[[skills]]
+name = "career-build-profile"
+kind = "git"
+repository = "https://github.com/marcocello/second-brain.git"
+source_path = "skills/career-build-profile"
+path = "career-build-profile"
+
+[[skills]]
+name = "career-curate-job-sources"
+kind = "git"
+repository = "https://github.com/marcocello/second-brain.git"
+source_path = "skills/career-curate-job-sources"
+path = "career-curate-job-sources"
+
+[[skills]]
+name = "career-search-jobs"
+kind = "git"
+repository = "https://github.com/marcocello/second-brain.git"
+source_path = "skills/career-search-jobs"
+path = "career-search-jobs"
+
+[[skills]]
+name = "knowledge-capture"
+kind = "git"
+repository = "https://github.com/marcocello/second-brain.git"
+source_path = "skills/knowledge-capture"
+path = "knowledge-capture"
+
+[[skills]]
+name = "knowledge-keep-or-cringe"
+kind = "git"
+repository = "https://github.com/marcocello/second-brain.git"
+source_path = "skills/knowledge-keep-or-cringe"
+path = "knowledge-keep-or-cringe"
+
+[[skills]]
+name = "knowledge-review"
+kind = "git"
+repository = "https://github.com/marcocello/second-brain.git"
+source_path = "skills/knowledge-review"
+path = "knowledge-review"
+
+[[skills]]
+name = "knowledge-rewrite-natural-message"
+kind = "git"
+repository = "https://github.com/marcocello/second-brain.git"
+source_path = "skills/knowledge-rewrite-natural-message"
+path = "knowledge-rewrite-natural-message"
+
+[[skills]]
+name = "knowledge-think-first-principles"
+kind = "git"
+repository = "https://github.com/marcocello/second-brain.git"
+source_path = "skills/knowledge-think-first-principles"
+path = "knowledge-think-first-principles"
+
+[[skills]]
+name = "knowledge-tool-connect"
+kind = "git"
+repository = "https://github.com/marcocello/second-brain.git"
+source_path = "skills/knowledge-tool-connect"
+path = "knowledge-tool-connect"
+
+[[skills]]
+name = "prospecting-linkedin-content-manager"
+kind = "git"
+repository = "https://github.com/marcocello/second-brain.git"
+source_path = "skills/prospecting-linkedin-content-manager"
+path = "prospecting-linkedin-content-manager"
+
+[[skills]]
+name = "prospecting-signal-context-builder"
+kind = "git"
+repository = "https://github.com/marcocello/second-brain.git"
+source_path = "skills/prospecting-signal-context-builder"
+path = "prospecting-signal-context-builder"
+
+[[skills]]
+name = "prospecting-signal-detector"
+kind = "git"
+repository = "https://github.com/marcocello/second-brain.git"
+source_path = "skills/prospecting-signal-detector"
+path = "prospecting-signal-detector"
+
+[[skills]]
+name = "secondbrain-review"
+kind = "git"
+repository = "https://github.com/marcocello/second-brain.git"
+source_path = "skills/secondbrain-review"
+path = "secondbrain-review"
+
+[[skills]]
+name = "secondbrain-update"
+kind = "git"
+repository = "https://github.com/marcocello/second-brain.git"
+source_path = "skills/secondbrain-update"
+path = "secondbrain-update"
+
+[[skills]]
+name = "knowledge-video-contribution"
+kind = "owned"
+path = "knowledge-video-contribution"
+
+[[skills]]
+name = "coding-infrastructure-delivery"
+kind = "owned"
+path = "coding-infrastructure-delivery"
+
+[[skills]]
+name = "harness-review-interactions"
+kind = "owned"
+path = "harness-review-interactions"

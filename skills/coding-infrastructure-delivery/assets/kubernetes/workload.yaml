@@ -1,0 +1,31 @@
+# Adapt probes, ports, image, resources and namespace to the actual application.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: REPLACE_APP
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: REPLACE_APP
+  template:
+    metadata:
+      labels:
+        app: REPLACE_APP
+    spec:
+      containers:
+        - name: app
+          image: REPLACE_IMAGE_WITH_IMMUTABLE_TAG
+          ports:
+            - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: REPLACE_APP
+spec:
+  selector:
+    app: REPLACE_APP
+  ports:
+    - port: 80
+      targetPort: 8080

@@ -1,0 +1,13 @@
+# Pair only with the selected pre-provisioned PV; verify binding and capacity.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: replace-postgres-data
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: replace-storage-class
+  volumeName: replace-postgres-volume
+  resources:
+    requests:
+      storage: 10Gi

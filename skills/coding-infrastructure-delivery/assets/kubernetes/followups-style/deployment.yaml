@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: replace-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: replace-app
+  template:
+    metadata:
+      labels:
+        app: replace-app
+    spec:
+      containers:
+        - name: app
+          image: replace-registry/replace-app:replace-release
+          ports:
+            - containerPort: 8080
+          # Add application-specific probes, resources, configuration and mounts.

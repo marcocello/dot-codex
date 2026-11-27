@@ -38,6 +38,7 @@ NODE_KINDS = {
     "state",
     "plain",
 }
+ICONS = {"person", "document", "web", "mail", "cloud", "server", "database", "workflow"}
 EDGE_KINDS = {"default", "accent", "link", "optional", "async", "return", "passive"}
 SHAPES = {"rect", "ellipse", "rhombus", "cylinder", "cloud", "hexagon", "triangle", "parallelogram"}
 
@@ -199,6 +200,14 @@ def validate_spec(spec: dict[str, Any]) -> None:
         shape = node.get("shape")
         if shape is not None and shape not in SHAPES:
             errors.append(f"nodes[{index}].shape is unsupported")
+        icon = node.get("icon")
+        if icon is not None:
+            if not isinstance(icon, str) or icon not in ICONS:
+                errors.append(f"nodes[{index}].icon is unsupported")
+            if isinstance(node.get("w"), int) and node["w"] < 192:
+                errors.append(f"nodes[{index}] needs width >= 192 for icon and label")
+            if isinstance(node.get("h"), int) and node["h"] < 72:
+                errors.append(f"nodes[{index}] needs height >= 72 for an icon")
     node_ids = {item.get("id") for item in nodes if isinstance(item, dict)}
     errors.extend(validate_edges(spec, node_ids))
     if errors:
@@ -229,6 +238,11 @@ def add_vertex(
 
 
 def text_style(font: str, size: int, color: str, align: str = "left") -> str:
+    font = {
+        "Geist": "Geist,Arial,sans-serif",
+        "Geist Mono": "Geist Mono,Menlo,monospace",
+        "Instrument Serif": "Instrument Serif,Georgia,serif",
+    }.get(font, font)
     return (
         "text;html=1;strokeColor=none;fillColor=none;align="
         f"{align};verticalAlign=middle;whiteSpace=wrap;rounded=0;shadow=0;"
@@ -285,7 +299,8 @@ def node_value(node: dict[str, Any]) -> str:
     tag = html.escape(str(node.get("tag", "")).upper())
     label = html.escape(str(node.get("label", "")))
     sublabel = html.escape(str(node.get("sublabel", "")))
-    parts: list[str] = ["<div style=\"text-align:center;line-height:1.25;\">"]
+    alignment = "left" if node.get("icon") else "center"
+    parts: list[str] = [f"<div style=\"text-align:{alignment};line-height:1.25;\">"]
     if tag:
         parts.append(
             f"<span style=\"font-family:Geist Mono,Menlo,monospace;font-size:8px;letter-spacing:1px;color:{TOKENS['soft']};\">{tag}</span><br>"
@@ -387,13 +402,82 @@ def add_edge_label(root: ET.Element, item: dict[str, Any], paper: str) -> None:
     )
 
 
+def add_node_icon(root: ET.Element, node: dict[str, Any]) -> None:
+    """Attach a small, native vector glyph to its component, without altering edges."""
+    icon = node.get("icon")
+    if not icon:
+        return
+    parent = node["id"]
+    # Round to the 4 px grid even when the box height is not divisible by eight.
+    center_y = (node["h"] // 8) * 4
+    color = TOKENS["muted"]
+    panel = TOKENS["accent_tint"] if node.get("kind") == "focal" else "#e5e7eb"
+
+    def shape(suffix: str, native: str, x: int, y: int, w: int, h: int,
+              fill: str = "none", stroke: str | None = None) -> None:
+        cell = add_vertex(
+            root, f"{parent}::icon::{suffix}", "",
+            f"{native};html=1;fillColor={fill};strokeColor={color if stroke is None else stroke};"
+            "strokeWidth=1.5;shadow=0;",
+            {"x": x, "y": y, "w": w, "h": h}, {"data-role": "icon"},
+        )
+        cell.set("parent", parent)
+
+    def line(suffix: str, points: list[tuple[int, int]]) -> None:
+        cell = ET.SubElement(root, "mxCell", {
+            "id": f"{parent}::icon::{suffix}", "value": "", "parent": parent,
+            "edge": "1", "data-role": "icon",
+            "style": f"endArrow=none;startArrow=none;strokeColor={color};strokeWidth=1.5;shadow=0;",
+        })
+        geometry = ET.SubElement(cell, "mxGeometry", {"relative": "1", "as": "geometry"})
+        for point, role in ((points[0], "sourcePoint"), (points[-1], "targetPoint")):
+            ET.SubElement(geometry, "mxPoint", {"x": str(point[0]), "y": str(point[1]), "as": role})
+        if len(points) > 2:
+            array = ET.SubElement(geometry, "Array", {"as": "points"})
+            for x, y in points[1:-1]:
+                ET.SubElement(array, "mxPoint", {"x": str(x), "y": str(y)})
+
+    cy = center_y
+    shape("tile", "rounded=1;arcSize=8", 12, cy - 20, 40, 40, panel, "none")
+    if icon == "person":
+        shape("person", "shape=umlActor", 20, cy - 16, 24, 32)
+    elif icon == "web":
+        shape("globe", "ellipse", 20, cy - 12, 24, 24)
+        shape("meridian", "ellipse", 28, cy - 12, 8, 24)
+        line("equator", [(20, cy), (44, cy)])
+    elif icon == "mail":
+        shape("envelope", "rounded=1;arcSize=8", 16, cy - 12, 32, 24)
+        line("flap", [(16, cy - 12), (32, cy), (48, cy - 12)])
+    elif icon == "cloud":
+        shape("cloud", "shape=cloud", 16, cy - 12, 32, 24)
+    elif icon == "server":
+        shape("server", "rounded=1;arcSize=8", 20, cy - 12, 24, 24)
+        line("divider", [(20, cy), (44, cy)])
+        for index, y in enumerate((cy - 8, cy + 4)):
+            shape(f"led-{index}", "ellipse", 24, y, 4, 4, color)
+    elif icon == "database":
+        shape("database", "shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=4", 20, cy - 16, 24, 32)
+    elif icon == "document":
+        shape("document", "rounded=1;arcSize=4", 20, cy - 16, 24, 32)
+        for index, y in enumerate((cy - 8, cy, cy + 8)):
+            line(f"text-{index}", [(24, y), (40, y)])
+    elif icon == "workflow":
+        shape("step-1", "rounded=1;arcSize=8", 16, cy - 12, 12, 12)
+        shape("step-2", "rounded=1;arcSize=8", 36, cy + 4, 12, 12)
+        line("join", [(28, cy - 8), (32, cy - 8), (32, cy + 8), (36, cy + 8)])
+
+
 def add_node(root: ET.Element, node: dict[str, Any]) -> None:
     kind = node.get("kind", "backend")
     shape = node_shape(node)
     style = shape_style(shape) + kind_style(kind)
-    style += "whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;overflow=hidden;fontFamily=Geist,Arial,sans-serif;"
+    alignment = "left" if node.get("icon") else "center"
+    style += f"whiteSpace=wrap;html=1;align={alignment};verticalAlign=middle;spacing=8;overflow=hidden;fontFamily=Geist,Arial,sans-serif;"
+    if node.get("icon"):
+        style += "spacingLeft=60;spacingRight=4;"
     style += str(node.get("style", ""))
     add_vertex(root, node["id"], node_value(node), style, node, {"data-role": "node", "data-kind": kind})
+    add_node_icon(root, node)
 
 
 def add_primitive(root: ET.Element, item: dict[str, Any]) -> None:

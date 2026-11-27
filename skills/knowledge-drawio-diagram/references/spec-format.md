@@ -30,10 +30,11 @@ Required: `title`, `description`, `page`, and at least one `node` or `primitive`
 {
   "id": "api",
   "kind": "focal",
+  "icon": "server",
   "x": 480,
   "y": 240,
-  "w": 160,
-  "h": 80,
+  "w": 240,
+  "h": 96,
   "tag": "API",
   "label": "Orders API",
   "sublabel": "https :443",
@@ -44,6 +45,8 @@ Required: `title`, `description`, `page`, and at least one `node` or `primitive`
 Supported `kind`: `focal`, `backend`, `store`, `external`, `input`, `optional`, `security`, `decision`, `state`, and `plain`.
 
 Supported `shape`: `rect`, `ellipse`, `rhombus`, `cylinder`, `cloud`, `hexagon`, `triangle`, and `parallelogram`. A `store` defaults to `cylinder`; a `decision` defaults to `rhombus`; all others default to `rect`.
+
+Optional `icon`: `person`, `document`, `web`, `mail`, `cloud`, `server`, `database`, or `workflow`. Omission preserves the previous icon-free output. Icon boxes need at least 192 × 72 px, and often more room for long tags or names. The builder reserves a 68 px left gutter, left-aligns text, and creates vector child cells anchored to the component. For C4 container cards, set `shape: "rect"` explicitly when a store would otherwise become a cylinder. See [native-icons.md](native-icons.md).
 
 Optional `style` appends native Draw.io style tokens. Use it sparingly.
 

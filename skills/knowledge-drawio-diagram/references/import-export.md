@@ -6,8 +6,10 @@
 2. Inspect the Draw.io XML to obtain a structural digest without executing embedded content.
 3. Record every node, edge, group, label, direction, and meaningful link.
 4. Choose `faithful`, `balanced`, or `simplified` detail before redrawing.
-5. Rebuild the information using this skill's native cells and style contract. Do not retain source coordinates or cosmetic styles.
+5. Rebuild the information using native cells and deliberate geometry. Use the selected preset, or match the supplied reference when requested; preserve semantic categories without copying incidental spacing or shadows.
 6. Report a fidelity ledger of merged, collapsed, renamed, or omitted elements.
+
+For C4 or HTML reference conversion, read [c4-and-import.md](c4-and-import.md). Reconstruct semantic content without executing supplied JavaScript.
 
 For Mermaid, inspect the source text for nodes, relationships, groups, and labels, then follow the same redraw workflow.
 
@@ -19,7 +21,7 @@ For Mermaid, inspect the source text for nodes, relationships, groups, and label
 
 ## Exporting with diagrams.net Desktop
 
-Keep `.drawio` as the primary editable deliverable. Export only when requested or when a preview is needed for validation.
+Keep `.drawio` as the primary editable deliverable. For visual validation, prefer a CLI export and inspect the preview. If the CLI is unavailable or cannot produce a usable preview, inspect the diagram in the editor instead. If neither is possible, report visual verification as incomplete. Export other assets only when requested.
 
 Common macOS command:
 
@@ -34,7 +36,9 @@ Other useful formats are `svg`, `pdf`, and `png`. Exact CLI flags may vary by in
 
 Inspect the rendered output at its intended size. Check:
 
-- typography and font fallback;
+- typography and explicit font fallback;
+- icons stay inside boxes and clear of text;
+- system-boundary labels stay clear of arrows;
 - clipping and page bounds;
 - orthogonal routes and rounded corners;
 - connector-to-label gaps;
@@ -44,3 +48,5 @@ Inspect the rendered output at its intended size. Check:
 - accent count and hierarchy.
 
 If rendering changes the layout, fix the `.drawio` source and regenerate the preview. Do not patch the exported image.
+
+When embedding the result into a document, use the requested document workflow and verify the final document too. Select an image size and page orientation that keep labels readable; use a separate landscape appendix when warranted rather than squeezing a large diagram onto a portrait page. A larger paper size is a choice to explain, not a universal default. Preserve the diagram’s aspect ratio and keep the native `.drawio` as the editable source.

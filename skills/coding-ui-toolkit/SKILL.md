@@ -17,6 +17,14 @@ This is a meta skill: choose the smallest useful combination of UI capabilities,
 4. Keep responsibilities clear: the coding lifecycle skills own engineering lifecycle and verification; `coding-frontend` owns repository implementation conventions; specialist skills own their techniques. Route non-application artifacts to their matching skills.
 5. Briefly identify the selected capability and its purpose, then continue the authorized work. A critique ends with findings; a request to implement continues through the selected specialists within the current authorization.
 
+## Check HTML Reference Coverage
+
+When supplied HTML defines the target UI, inspect the actual file before fixing scope or editing the affected UI. Render it when possible. Check its pages, interactive states, and viewport coverage against the requested journey. If it is a bundled export, inspect the embedded template and available views. Report any rendering or access limit that affects your assessment.
+
+If requested screens or states are missing, tell the user what the file covers and name the consequential gaps. Ask whether they can supply the complete export or want you to design the missing views using the supplied visual language. Recommend the option that fits the requested fidelity. Resolve conflicting versions with the user when the choice affects the result. Continue work on independent behavior and clearly covered views.
+
+For exact alignment, compare complete rendered screens in matching states and at the reference viewport. Record agreed exceptions and evaluate any separately agreed responsive layout at its own viewport. A component measurement verifies that component. Use a representative full-screen comparison early when substantial visual work depends on the interpretation.
+
 ## Boundaries
 
 Apply the [repository file defaults](../coding-prepare-environment/SKILL.md#repository-files) before specialist instructions. Impeccable may request `PRODUCT.md` during context loading or init; use existing repository material and native task history instead of creating that file or a mandatory substitute. Keep README documentation optional and use direct commands or existing package/task entrypoints instead of generating Makefiles. Keep this user preference in owned harness instructions, not provider-managed plugin caches.

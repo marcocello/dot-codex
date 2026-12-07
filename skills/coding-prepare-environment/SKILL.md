@@ -15,7 +15,7 @@ Apply the kernel's end-to-end journey to the operator's setup: connect the start
 
 ## Caller Contract
 
-- Use this skill for repository structure selection or alignment review, and before implementation or proof when the local environment is not known-good.
+- Use this skill before building a new full-stack web app, for repository structure selection or alignment review, and before implementation or proof when the local environment is not known-good.
 - Other skills should delegate repository placement, alignment, and setup decisions here instead of repeating layout or stack setup rules. A structure review remains read-only unless changes are authorized.
 - Keep setup changes minimal and reversible. Do not delete existing `.venv`, `node_modules`, `vendor`, `.env`, database files, caches, uploads, or generated assets unless the user explicitly asks.
 - Never print secret values. When reporting `.env` work, mention filenames and missing keys only.
@@ -66,11 +66,19 @@ Apply the kernel's end-to-end journey to the operator's setup: connect the start
 - Use direct tool commands, established package scripts, or VS Code tasks for local work. Do not introduce Make as a dependency or replace it with a new umbrella task runner solely to enforce a convention.
 - Read product context from existing repository material and native task history. Do not create a mandatory replacement document under another name. Apply these defaults when a specialist such as Impeccable asks for `PRODUCT.md`; its absence does not block the user's work.
 
+## Full-Stack Delivery Default
+
+For a new full-stack web app, deliver a complete local Docker Compose stack and a runnable production package by default. Check the selected platform and product constraints before scaffolding. When the platform requires a different runtime, use its supported local and production paths and explain the choice. Keep established setups for existing apps unless the user authorizes a change.
+
+- Provide Dockerfiles for the app components, a Compose entry point for the complete local stack, and a documented setup, start, and stop path. Use the same Compose entry point in VS Code. Keep optional host workflows available when useful.
+- Provide production images and a runnable configuration for those images. Default to production Compose when the hosting target is open. Include environment examples, readiness, persistent data configuration when needed, and instructions for secrets and public ingress. Prepare the package locally. Publishing, provisioning, and production deployment require separate authorization.
+- Build and start the local stack from a fresh checkout. Verify the app through its normal entry point and read saved data after restart when the app persists data. Build and smoke-test the production package with disposable local settings. Report any remaining runtime verification separately from what was packaged.
+
 ## Starter Selection
 
 For full-stack web applications, prefer the bundled [React + FastAPI scaffold](assets/react-fastapi/docs/README.md): React/TypeScript/Vite, FastAPI, PostgreSQL, Docker Compose, and Kubernetes deployment assets. Read [scaffold guide](references/scaffold.md) for the source patterns, generation command, verification journey, and brownfield adoption checklist. Explicit stack or platform choices take precedence; frontend-only or backend-only work still creates only the required components.
 
-- Greenfield: use the [scaffold script](scripts/scaffold.py) for an absent or empty destination. A repository containing only Git metadata or documentation is not empty; prepare a selective integration instead of overwriting it.
+- Greenfield: use the [scaffold script](scripts/scaffold.py) for an absent or empty destination. If the destination contains only Git metadata or documentation, generate into a temporary directory and integrate the required files without overwriting existing files. When using a different stack or preparing files manually, carry the same delivery default into the layout.
 - Brownfield: offer concrete selective scaffold adoption when useful and obtain the user's explicit decision before applying it, even when the existing stack or layout already matches. First inspect the project and show a concrete proposal covering affected paths, dependencies, run commands, and any data or behavior migration; ask whether to adopt it or retain the existing setup. Do not make scaffold adoption a prerequisite for routine dependency repair or readiness checks. Honor an explicit decision already given for that proposal without asking again. While the decision is pending or if adoption is declined, continue only authorized setup that preserves the existing project.
 - Never run the copy script over existing work or bypass its nonempty-directory guard. Apply approved brownfield changes selectively, preserving application behavior, data, secrets, and unrelated work; migration beyond setup belongs to the coding lifecycle and domain skills.
 - Use the starter's direct commands, locked dependencies, environment-specific `.env`, and existing VS Code tasks. Its backend runs `app.main:app` from `backend/`; do not replace that with the generic `main:app` command or introduce ngrok into its run tasks.
@@ -133,7 +141,7 @@ Authorized preparation of a runnable application must leave a usable root `.vsco
 - `backend:app`: the selected backend process or development Compose service in its actual working directory.
 - `backend`: aggregate the backend and any explicitly required supporting processes.
 - `fullstack`: start all required app components in parallel, with dedicated terminals. A single-component application includes only that component.
-- Add finite setup, database readiness, or migration tasks before servers when the app requires them. The bundled starter already supplies `setup`, `db`, `migrate`, and `dev:ready`; preserve this graph.
+- Add finite setup, database readiness, or migration tasks before servers when the app requires them. The bundled starter's `fullstack` task starts the Compose stack and `containers:down` stops it. Preserve the `setup`, `db`, `migrate`, and `dev:ready` graph for its optional host workflow.
 - Include a stop task for a Compose-managed runtime, such as `backend:down` or the starter's `containers:down`, preserving data volumes. Stop host dev servers with VS Code's Tasks: Terminate Task command.
 - Include ngrok only when the accepted local workflow needs a tunnel and that command is selected. Ordinary local startup does not require ngrok.
 

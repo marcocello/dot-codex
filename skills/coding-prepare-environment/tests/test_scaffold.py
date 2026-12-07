@@ -42,6 +42,21 @@ class ScaffoldTests(unittest.TestCase):
             self.assertFalse((target / "deployments/dev/.env").exists())
             self.assertFalse((target / ".github").exists())
 
+            tasks = {
+                task["label"]: task
+                for task in json.loads((target / ".vscode/tasks.json").read_text())["tasks"]
+            }
+            self.assertEqual(tasks["fullstack"]["dependsOn"], ["containers:up"])
+            start = tasks["containers:up"]
+            stop = tasks["containers:down"]
+            self.assertEqual(start["command"], "docker")
+            self.assertEqual(stop["command"], "docker")
+            self.assertEqual(start["args"][:-4], stop["args"][:-1])
+            self.assertEqual(start["args"][-4:], ["up", "--build", "-d", "--wait"])
+            self.assertEqual(stop["args"][-1], "down")
+            self.assertEqual(start["dependsOn"], ["setup:env"])
+            self.assertEqual(tasks["fullstack:host"]["dependsOn"], ["frontend", "backend"])
+
             setup = [sys.executable, str(target / "deployments/setup.py")]
             subprocess.run(setup, check=True, capture_output=True)
             env_path = target / "deployments/dev/.env"

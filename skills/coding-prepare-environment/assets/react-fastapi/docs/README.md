@@ -15,7 +15,19 @@ The default scaffold has no root Makefile, Dockerfile, Compose file, env file, s
 
 ## Start locally
 
-Install Python 3.13, uv, Node 22.12+, and Docker with Compose 2.24.4+. From the project root, run:
+Install Python 3.10 or later and Docker with Compose 2.24.4+. From the project root, run:
+
+    python3 deployments/setup.py
+    docker compose --env-file deployments/dev/.env -f deployments/compose.base.yaml -f deployments/dev/compose.yaml up --build -d --wait
+    python3 deployments/dev/smoke.py http://127.0.0.1:8080
+
+Open http://127.0.0.1:8080. In VS Code, run `fullstack` to prepare the settings and start the same stack. The private deployments/dev/.env file is created once and preserved on subsequent runs. The smoke check writes a note. Use disposable or development data.
+
+To stop containers and retain the database volume, use the same Compose prefix followed by `down`, or run `containers:down` in VS Code. Change WEB_PORT and DB_PORT in deployments/dev/.env to select other host ports. On first setup, DB_PORT=15432 python3 deployments/setup.py writes the matching host database URL.
+
+### Optional host development
+
+For host hot reload, also install Python 3.13, uv, and Node 22.12+. Stop the complete Compose stack first. In VS Code, run `fullstack:host`, or use these commands from the project root:
 
     python3 deployments/setup.py
     UV_PROJECT_ENVIRONMENT=$PWD/.venv uv sync --project backend --frozen
@@ -24,15 +36,7 @@ Install Python 3.13, uv, Node 22.12+, and Docker with Compose 2.24.4+. From the 
     (cd backend && ../.venv/bin/python -m alembic upgrade head)
     (cd backend && ../.venv/bin/python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000)
 
-In a second terminal, run npm --prefix frontend/app run dev and open http://localhost:5173. VS Code's fullstack task prepares the same dependencies, starts the database, runs migrations, and starts both host servers. Terminate those tasks in VS Code to stop them. The private deployments/dev/.env file is created once and never overwritten.
-
-To run the complete container stack, run:
-
-    python3 deployments/setup.py
-    docker compose --env-file deployments/dev/.env -f deployments/compose.base.yaml -f deployments/dev/compose.yaml up --build -d --wait
-    python3 deployments/dev/smoke.py http://127.0.0.1:8080
-
-The smoke check writes a note. Use disposable or development data. To stop containers while retaining the database volume, use the same Compose prefix followed by down. Use WEB_PORT and DB_PORT in deployments/dev/.env to change host ports. On first setup, DB_PORT=15432 python3 deployments/setup.py writes the matching host database URL.
+In a second terminal, run npm --prefix frontend/app run dev and open http://localhost:5173. Terminate both host servers when finished, then stop the database with `containers:down`.
 
 ## Check changes
 

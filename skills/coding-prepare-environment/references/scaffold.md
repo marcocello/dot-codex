@@ -11,16 +11,12 @@ The copier refuses nonempty destinations and destination symlinks. It does not i
 From the generated repository root:
 
     python3 deployments/setup.py
-    UV_PROJECT_ENVIRONMENT=$PWD/.venv uv sync --project backend --frozen
-    npm --prefix frontend/app ci
-    docker compose --env-file deployments/dev/.env -f deployments/compose.base.yaml -f deployments/dev/compose.yaml up -d --wait db
-    (cd backend && ../.venv/bin/python -m alembic upgrade head)
-    (cd backend && ../.venv/bin/python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000)
-    npm --prefix frontend/app run dev
+    docker compose --env-file deployments/dev/.env -f deployments/compose.base.yaml -f deployments/dev/compose.yaml up --build -d --wait
+    python3 deployments/dev/smoke.py http://127.0.0.1:8080
 
-Open http://localhost:5173. VS Code's fullstack task performs the same prerequisite chain and starts both servers in dedicated terminals. The setup script creates deployments/dev/.env once with mode 0600. An existing file is preserved. Stop host servers through VS Code and stop the database with the containers:down task; keep the database volume.
+Open http://127.0.0.1:8080. VS Code's `fullstack` task runs the same setup and Compose startup. The setup script creates deployments/dev/.env once with mode 0600 and preserves it on subsequent runs. Stop the stack with `containers:down` and keep the database volume. The optional `fullstack:host` task starts both host servers for hot reload.
 
-For the complete container stack, use the same Compose prefix followed by up --build -d --wait. Run python3 deployments/dev/smoke.py http://127.0.0.1:8080. The smoke script writes a note, then reads it back. Use disposable or development data. Verify frontend, API readiness, validation failure, and saved state through the public web endpoint.
+Use disposable or development data for the smoke check. It verifies the frontend, API readiness, validation failure, and a saved note through the web entry point. Restart the stack and read back the same note when proving persistence across startup.
 
 Run bash backend/check.sh and bash frontend/app/check.sh. Install the locked Playwright browser, then run npm run test:e2e from frontend/app against the running stack. The browser test covers persistence and failed saves. The component scripts and VS Code tasks use the component working directories.
 

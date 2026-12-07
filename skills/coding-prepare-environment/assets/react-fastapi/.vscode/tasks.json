@@ -427,6 +427,13 @@
     {
       "label": "fullstack",
       "dependsOn": [
+        "containers:up"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "fullstack:host",
+      "dependsOn": [
         "frontend",
         "backend"
       ],

@@ -39,6 +39,7 @@ Select the smallest relevant domain/supporting set alongside the lifecycle skill
 - **Skill inventory changes or reconciliation:** [harness-manage-skills](skills/harness-manage-skills/SKILL.md); `skills.toml` is authoritative
 - **Requested documents, emails, specifications, and other written deliverables:** [writing-ste](skills/writing-ste/SKILL.md); use when drafting or revising the requested text, including text delivered directly in chat
 
+- For read-only Zotero library requests, prefer the local SQLite database in read-only mode, including its WAL where present; do not launch or restart Zotero or enable its API just to read. If local data is stale, use synchronization only when authorized by the user. Never modify the database for read-only requests.
 - Other work: select the specialist by capability and artifact. Reassess when evidence changes ownership.
 
 ## Work With The User

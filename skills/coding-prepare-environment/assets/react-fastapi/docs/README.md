@@ -11,7 +11,7 @@ This starter contains a React/Vite frontend, a FastAPI backend, PostgreSQL, and 
 - docs contains shared documentation; .vscode contains the local run tasks.
 - .venv appears at the root after backend setup. It is ignored by Git.
 
-The default scaffold has no root Makefile, Dockerfile, Compose file, env file, scripts directory, or GitHub workflow. GitHub Actions is included only when the scaffold is called with --github-actions.
+For GitHub Actions, copy the optional workflow from the enclosing skill's `assets/ci/github-actions/web-api/ci.yml` to `.github/workflows/ci.yml` in this project.
 
 ## Start locally
 
@@ -19,11 +19,13 @@ Install Python 3.10 or later and Docker with Compose 2.24.4+. From the project r
 
     python3 deployments/setup.py
     docker compose --env-file deployments/dev/.env -f deployments/compose.base.yaml -f deployments/dev/compose.yaml up --build -d --wait
-    python3 deployments/dev/smoke.py http://127.0.0.1:8080
+    python3 deployments/dev/smoke.py
 
 Open http://127.0.0.1:8080. In VS Code, run `fullstack` to prepare the settings and start the same stack. The private deployments/dev/.env file is created once and preserved on subsequent runs. The smoke check writes a note. Use disposable or development data.
 
-To stop containers and retain the database volume, use the same Compose prefix followed by `down`, or run `containers:down` in VS Code. Change WEB_PORT and DB_PORT in deployments/dev/.env to select other host ports. On first setup, DB_PORT=15432 python3 deployments/setup.py writes the matching host database URL.
+To stop containers and retain the database volume, use the same Compose prefix followed by `down`, or run `containers:down` in VS Code. Set `WEB_PORT` and `DB_PORT` in `deployments/dev/.env` to select other host ports. The smoke check reads the port from the running Compose service. It also accepts an explicit URL.
+
+Host Python derives the database URL from `DB_PORT` and `POSTGRES_PASSWORD` unless `DATABASE_URL` is set. If you reuse an environment file from an older scaffold, remove its generated `DATABASE_URL` line to use port derivation. Keep an intentionally configured database URL.
 
 ### Optional host development
 

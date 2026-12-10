@@ -351,6 +351,51 @@
       "owner": null,
       "proof_run": "docs/features/harness-secondbrain-split/proof/runs/20261103T095906449745Z",
       "notes": "Owner requested one entrypoint, component-owned configuration, and removal of legacy runtime/setup support."
+    },
+    {
+      "id": "safe-vscode-task-adoption",
+      "feature_dir": "docs/features/safe-vscode-task-adoption",
+      "priority": 69,
+      "status": "done",
+      "owner": null,
+      "proof_run": "docs/features/safe-vscode-task-adoption/proof/runs/20261208T195514562157Z",
+      "notes": ""
+    },
+    {
+      "id": "runnable-layout-assets",
+      "feature_dir": "docs/features/runnable-layout-assets",
+      "priority": 70,
+      "status": "done",
+      "owner": null,
+      "proof_run": "docs/features/runnable-layout-assets/proof/runs/20261208T200253034401Z",
+      "notes": ""
+    },
+    {
+      "id": "standalone-web-starters",
+      "feature_dir": "docs/features/standalone-web-starters",
+      "priority": 71,
+      "status": "done",
+      "owner": null,
+      "proof_run": "docs/features/standalone-web-starters/proof/runs/20261208T201306216964Z",
+      "notes": ""
+    },
+    {
+      "id": "azure-aks-starter",
+      "feature_dir": "docs/features/azure-aks-starter",
+      "priority": 72,
+      "status": "done",
+      "owner": null,
+      "proof_run": "docs/features/azure-aks-starter/proof/runs/20261210T083510455579Z",
+      "notes": ""
+    },
+    {
+      "id": "copyable-starter-folders",
+      "feature_dir": "docs/features/copyable-starter-folders",
+      "priority": 73,
+      "status": "done",
+      "owner": null,
+      "proof_run": "docs/features/copyable-starter-folders/proof/runs/20261209T173456043675Z",
+      "notes": ""
     }
   ]
 }

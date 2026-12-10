@@ -2,11 +2,21 @@
 
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import make_url
 from sqlalchemy.exc import OperationalError
 
 from app.db import Base
 from app.main import create_app
 from app.settings import Settings
+
+
+def test_host_database_url_follows_configured_port():
+    settings = Settings(_env_file=None, db_port=15432, postgres_password="example@password")
+    url = make_url(settings.database_url)
+    assert url.host == "127.0.0.1"
+    assert url.port == 15432
+    assert url.password == "example@password"
+    assert Settings(_env_file=None, database_url="sqlite:///test.db").database_url == "sqlite:///test.db"
 
 
 @pytest.fixture

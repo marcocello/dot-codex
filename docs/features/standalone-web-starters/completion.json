@@ -1,0 +1,14 @@
+{
+  "candidate_digest": "02cc03317d9e08f46e0be939c142bb53f97ae763eda4b390796e8d6823c76c99",
+  "evidence_digest": "be8da3138dc02005f97a266e8f51c0b924f20760a167ed07fad1770ee57340d2",
+  "feature_dir": "docs/features/standalone-web-starters",
+  "feature_id": "standalone-web-starters",
+  "implementer": "01a25734-1915-7dd0-838d-203443c52c4b",
+  "proof_run": "docs/features/standalone-web-starters/proof/runs/20261208T201306216964Z",
+  "receipt_digest": "465274f8a965268d10356449c73f62e0cd7d43d81596a01da99984953885b482",
+  "recorded_at": "2026-12-08T20:14:09.608407+00:00",
+  "summary": "Separate generated projects ran on the host and in Docker. FastAPI passed real requests and validation. React built and passed its browser interaction against its static container. Source, lockfiles, run instructions, Git ignore rules and task working directories agree. Existing starter layouts and task utility passed affected tests.",
+  "target": "local-worktree",
+  "verdict": "PASS",
+  "version": 1
+}

@@ -1,40 +1,42 @@
 # Mixed components
 
+The [runnable mixed starter](../mixed-components/) supplies a synthetic website, a widget and PHP gateway, a retrieval API, and a disposable n8n workflow runner. Copy the full folder into a new project. Add component-owned files as needed when adapting it to a supplied website.
+
 Use named components when a supplied full-stack application and separately maintained integrations do not fit a simple frontend/backend split. For a website with a chat integration and retrieval workflows:
 
 ```text
-project/
-├── website/
-│   ├── Dockerfile
-│   ├── config/
-│   └── www/                   # Supplied full-stack application; ignored if private
+mixed-components/
+├── .vscode/
+│   └── tasks.json
 ├── ask-assistant/
-│   ├── frontend/              # Widget source, templates, manifest, and browser tests
-│   ├── gateway/               # Server endpoint and its installation
-│   ├── tests/                 # Integration checks
-│   ├── tools/                 # Optional preview and integration diagnostics
-│   └── Dockerfile
-├── retrieval-api/
-│   ├── app/
-│   ├── tests/
-│   ├── requirements.txt
-│   ├── tools/
-│   └── Dockerfile
-├── n8n-workflows/
-│   ├── workflows/             # Definitions and generators
-│   ├── installer/             # API import and publication logic
-│   ├── tests/
-│   └── Dockerfile
+│   ├── frontend/
+│   │   └── widget.js
+│   └── gateway/
+│       └── ask.php
 ├── deployments/
 │   ├── local/
-│   │   ├── compose.yml        # Assembly
-│   │   ├── website.yml
-│   │   ├── ask-assistant.yml
-│   │   ├── retrieval-api.yml
-│   │   └── n8n-workflows.yml
-│   └── prod/                 # Corresponding production assembly and configuration
+│   │   └── compose.yaml
+│   ├── prod/
+│   │   └── compose.yaml
+│   └── compose.yaml
 ├── docs/
-├── .vscode/tasks.json
+│   └── README.md
+├── n8n-workflows/
+│   ├── installer/
+│   │   └── run-sample.sh
+│   └── workflows/
+│       └── lookup.json
+├── retrieval-api/
+│   ├── app/
+│   │   ├── answers.json
+│   │   └── server.py
+│   ├── .dockerignore
+│   └── Dockerfile
+├── website/
+│   ├── www/
+│   │   └── index.php
+│   └── Dockerfile
+├── .dockerignore
 └── .gitignore
 ```
 

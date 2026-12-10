@@ -1,0 +1,19 @@
+# Ignore by default and allow repository source.
+*
+!*/
+!.gitignore
+!.dockerignore
+!Dockerfile
+!*.py
+!*.md
+!*.toml
+!*.yaml
+!import-worker/tests/fixtures/items.csv
+!.vscode/tasks.json
+
+# Keep generated and private state local.
+.local/
+.venv/
+__pycache__/
+.env
+.env.*

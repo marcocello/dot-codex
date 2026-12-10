@@ -1,17 +1,39 @@
 #!/usr/bin/env python3
 """Check a disposable running starter through its public HTTP endpoint."""
+from __future__ import annotations
+
 import argparse
 import json
+import subprocess
 import uuid
+from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 
+def compose_url() -> str:
+    address = subprocess.check_output(
+        [
+            "docker", "compose", "--env-file", "deployments/dev/.env",
+            "-f", "deployments/compose.base.yaml", "-f", "deployments/dev/compose.yaml",
+            "port", "web", "80",
+        ],
+        cwd=Path(__file__).resolve().parents[2],
+        text=True,
+        timeout=10,
+    )
+    port = int(address.strip().rsplit(":", 1)[-1])
+    return f"http://127.0.0.1:{port}"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("base_url", nargs="?", default="http://127.0.0.1:8080")
+    parser.add_argument("base_url", nargs="?", help="Override the running development Compose URL")
     args = parser.parse_args()
-    base = args.base_url.rstrip("/")
+    try:
+        base = (args.base_url or compose_url()).rstrip("/")
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
+        parser.error(f"Cannot resolve the web port. Start the development stack or supply a URL. {error}")
 
     def request(path: str, data: dict | None = None) -> tuple[int, bytes]:
         req = Request(base + path, data=json.dumps(data).encode() if data is not None else None,

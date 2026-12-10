@@ -28,10 +28,6 @@ def main() -> None:
         if not 1 <= port <= 65535:
             raise SystemExit("DB_PORT must be between 1 and 65535")
         content = content.replace("DB_PORT=5432", f"DB_PORT={port}")
-        content = content.replace(
-            "DATABASE_URL=\n",
-            f"DATABASE_URL=postgresql+psycopg://app:{password}@127.0.0.1:{port}/app?connect_timeout=5\n",
-        )
     try:
         fd = os.open(destination, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
     except FileExistsError:

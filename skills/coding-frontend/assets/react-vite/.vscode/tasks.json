@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "web:install",
+      "type": "process",
+      "command": "npm",
+      "args": ["ci"],
+      "options": {"cwd": "${workspaceFolder}/frontend"},
+      "problemMatcher": []
+    },
+    {
+      "label": "web:start",
+      "type": "process",
+      "command": "npm",
+      "args": ["run", "dev", "--", "--port", "5173"],
+      "options": {"cwd": "${workspaceFolder}/frontend"},
+      "problemMatcher": []
+    },
+    {
+      "label": "web:check",
+      "type": "process",
+      "command": "npm",
+      "args": ["run", "build"],
+      "options": {"cwd": "${workspaceFolder}/frontend"},
+      "problemMatcher": []
+    }
+  ]
+}

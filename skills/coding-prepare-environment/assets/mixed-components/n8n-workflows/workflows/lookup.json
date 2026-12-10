@@ -1,0 +1,27 @@
+{
+  "id": "layoutLookupDemo",
+  "name": "Look up visitor hours",
+  "active": false,
+  "nodes": [
+    {
+      "id": "759d2c22-5d1d-40c3-85fa-b691bad4604f",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0],
+      "parameters": {}
+    },
+    {
+      "id": "28f4c142-ad60-485c-a6e3-bf31f01c012c",
+      "name": "Lookup",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [220, 0],
+      "parameters": {"url": "http://retrieval-api:8000/lookup?q=hours", "options": {}}
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {"main": [[{"node": "Lookup", "type": "main", "index": 0}]]}
+  },
+  "settings": {"executionOrder": "v1"}
+}

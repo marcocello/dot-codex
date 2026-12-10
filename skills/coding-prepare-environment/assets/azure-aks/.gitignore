@@ -1,0 +1,22 @@
+# Allow maintained source and documentation.
+*
+!*/
+!.gitignore
+!*.md
+!*.tf
+!prod-terraformstate/deploy.sh
+!.terraform.lock.hcl
+
+# Keep Terraform state, input values, plans, and caches local.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json

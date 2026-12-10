@@ -1,5 +1,6 @@
 """Exercise the setup CLI against existing and newly generated task files."""
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -17,6 +18,7 @@ class GenerateTasksTests(unittest.TestCase):
         self.root = Path(self.temp.name) / "project with spaces"
         (self.root / ".vscode").mkdir(parents=True)
         (self.root / "backend").mkdir(parents=True)
+        (self.root / "backend/main.py").write_text('print("backend")\n')
         (self.root / "frontend/app").mkdir(parents=True)
         (self.root / "frontend/app/package.json").write_text(
             json.dumps({"scripts": {"dev": "vite"}})
@@ -47,7 +49,10 @@ class GenerateTasksTests(unittest.TestCase):
         for key in ("version", "inputs", "options", "linux"):
             self.assertEqual(actual.get(key), existing[key])
         self.assertIn(existing["tasks"][0], actual["tasks"])
+        os.utime(self.path, (1_000_000_000, 1_000_000_000))
+        before = self.path.stat().st_mtime_ns
         self.assertEqual(actual, self.read_generated())
+        self.assertEqual(self.path.stat().st_mtime_ns, before)
 
     def test_backend_process_starts_in_workspace_with_spaces(self):
         (self.root / ".venv/bin").mkdir(parents=True)
@@ -76,9 +81,16 @@ class GenerateTasksTests(unittest.TestCase):
         custom = {"label": "custom", "command": 'echo "https://example.test/*path*/",}'}
         text = '{\n// VS Code task settings\n"version":"2.0.0",\n"tasks":[' + json.dumps(custom) + ',],/* comment */\n}'
         self.path.write_text(text)
-        self.assertIn(custom, self.read_generated()["tasks"])
+        self.assertEqual(self.generate().returncode, 0)
+        rewritten = self.path.read_text()
+        self.assertIn("// VS Code task settings", rewritten)
+        self.assertIn("/* comment */", rewritten)
+        self.assertIn(json.dumps(custom), rewritten)
+        self.assertEqual(self.generate().returncode, 0)
+        self.assertEqual(self.path.read_text(), rewritten)
 
     def test_packaged_fastapi_uses_component_working_directory(self):
+        (self.root / "backend/main.py").unlink()
         (self.root / "backend/app").mkdir()
         (self.root / "backend/app/main.py").write_text(
             "from fastapi import FastAPI\napp = FastAPI()\n"
@@ -143,6 +155,7 @@ class GenerateTasksTests(unittest.TestCase):
         self.assertNotIn("frontend", tasks)
         self.assertEqual(tasks["fullstack"]["dependsOn"], ["backend"])
         self.path.unlink()
+        (self.root / "backend/main.py").unlink()
         (self.root / "backend").rmdir()
         (self.root / "frontend/app").mkdir(parents=True)
         (self.root / "frontend/app/package.json").write_text(json.dumps({"scripts": {"dev": "vite"}}))
@@ -174,6 +187,50 @@ class GenerateTasksTests(unittest.TestCase):
             "--backend-ngrok-command", "ngrok http 8000",
         )["tasks"]}
         self.assertEqual(tasks["backend"]["dependsOn"], ["backend:app", "backend:ngrok"])
+
+    def test_preview_leaves_directory_absent_and_lists_apply_changes(self):
+        self.path.parent.rmdir()
+        preview = self.generate("--dry-run")
+        self.assertEqual(preview.returncode, 0, preview.stderr)
+        self.assertFalse(self.path.parent.exists())
+        applied = self.generate()
+        self.assertEqual(applied.returncode, 0, applied.stderr)
+        for line in preview.stdout.splitlines()[:-1]:
+            self.assertIn(line, applied.stdout)
+        self.assertIn("frontend/app", preview.stdout)
+        self.assertIn("npm run dev", preview.stdout)
+
+    def test_reuses_equivalent_existing_task_under_its_label(self):
+        task = {"label": "Run Web", "type": "process", "command": "npm",
+                "args": ["run", "dev"], "options": {"cwd": "${workspaceFolder}/frontend/app"},
+                "presentation": {"reveal": "silent"}}
+        self.path.write_text(json.dumps({"tasks": [task]}))
+        tasks = {t["label"]: t for t in self.read_generated()["tasks"]}
+        self.assertEqual(tasks["Run Web"], task)
+        self.assertNotIn("frontend", tasks)
+        self.assertEqual(tasks["fullstack"]["dependsOn"], ["Run Web", "backend"])
+        before = self.path.read_bytes()
+        self.assertEqual(self.generate().returncode, 0)
+        self.assertEqual(self.path.read_bytes(), before)
+
+    def test_can_select_complete_existing_startup_when_detection_is_inconclusive(self):
+        (self.root / "backend/main.py").unlink()
+        original = '{"tasks":[{"label":"Start app", "command":"docker compose up"}]}'
+        self.path.write_text(original)
+        run = self.generate("--use-existing", "Start app")
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn("Start app", run.stdout)
+        self.assertEqual(self.path.read_text(), original)
+        self.assertNotEqual(self.generate("--use-existing", "Nonexistent").returncode, 0)
+
+    def test_unknown_backend_entrypoint_leaves_file_intact(self):
+        (self.root / "backend/main.py").unlink()
+        original = '{"tasks":[{"label":"custom","command":"keep"}]}'
+        self.path.write_text(original)
+        run = self.generate()
+        self.assertNotEqual(run.returncode, 0)
+        self.assertIn("--backend-app-command", run.stderr)
+        self.assertEqual(self.path.read_text(), original)
 
     def test_missing_package_script_does_not_overwrite_existing_file(self):
         original = '{"tasks":[{"label":"custom","command":"keep"}]}'

@@ -43,6 +43,7 @@ The coding lifecycle skills own routing, discovery, fixed acceptance, Goals, rev
 - Implement against the fixed proof. Route proof defects through the [central proof procedure](../../docs/harness/coding/proof.md#fixed-acceptance), preserving accepted behavior when repairing test setup or assertions. Repair introduced regressions within the current feature run.
 
 ## Environment
+- For a new standalone FastAPI service, copy the [FastAPI starter folder](assets/fastapi/) using the [starter guide](../coding-prepare-environment/references/scaffold.md#select-a-layout). It includes a locked setup, a validated sample route, and host and container commands.
 - Use `coding-prepare-environment` when setup or readiness is unknown; reuse a prepared environment.
 - Treat `coding-prepare-environment` as the source of truth for `.venv`, dependency install, `.env` location, and command-prefix policy.
 

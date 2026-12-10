@@ -1,8 +1,28 @@
 # Environment-based Terraform conventions
 
-Use this reference when preparing requested Terraform roots under `deployments/<environment>/tf`. File responsibilities and internal style draw on `example-portal` and `example-monorepo`, inspected on 2026-10-09. Their historical component-local placement is provenance; the selected default now groups deployment configuration by environment. This convention does not require Azure or cloud provisioning for every project.
+Use this reference for Terraform layout. Application deployment roots use `deployments/<environment>/tf`. Standalone AKS uses an infrastructure folder at the repository root. File responsibilities and internal style draw on `example-portal` and `example-monorepo`, inspected on 2026-10-09. Their historical component-local placement is provenance; the selected default now groups deployment configuration by environment. This convention does not require Azure or cloud provisioning for every project.
 
 For a selected DigitalOcean target, apply the shared layout and internal style below, then read [DigitalOcean adaptations](terraform-digitalocean.md) instead of copying Azure-specific resources or backend settings.
+
+## Standalone Azure AKS repository
+
+The [AKS template](../assets/azure-aks/) includes `.gitignore`, `docs/README.md`, the cluster root at `prod-infrastructure-aks/tf/`, the registry root at `prod-infrastructure-containerregistry/`, and the standalone state bootstrap at `prod-terraformstate/`. The roots have separate AzureRM backend keys. The starter adapts resource grouping, Entra sign-in, Azure RBAC, and registry layout from the local infrastructure reference. Configure connections to a registry, DNS zones, or Key Vault in the AKS root's `integrations.tf`.
+
+Set `project` to a new path whose parent directory already exists. Copy the full directory, including hidden files.
+
+```sh
+template="${CODEX_HOME:-$HOME/.codex}/skills/coding-prepare-environment/assets/azure-aks"
+project="/absolute/path/to/new/infrastructure"
+mkdir "$project" && cp -R "$template/." "$project/"
+```
+
+For an existing AKS project, compare the state bootstrap, cluster configuration, Entra group and Azure role assignments, registry root, and documented run path against the starter. Preserve established bootstrap files, the existing AKS backend settings and state key, and the project's input convention. If the bootstrap is missing, copy the complete `prod-terraformstate/` directory.
+
+When adding Azure RBAC, verify the admin group, cluster-scoped role assignments, provider requirements, and cluster authorization setting together. For an already deployed cluster, confirm the authorization migration before enabling Azure RBAC. Add the separate registry root when the project needs one. Configure its backend to use the intended state store with a distinct key, and connect AKS to the registry after the registry exists. Keep DNS, Key Vault, and extra control-plane grants disabled until selected.
+
+Validate all affected roots locally with the backend disabled. Review the selected subscription and state resource group before running `deploy.sh`. Local preparation does not include provisioning.
+
+In the new repository, follow [`docs/README.md`](../assets/azure-aks/docs/README.md) to initialize Git, select or create the state container, and configure both backend files. If AKS will use the new registry, provision the registry root first and copy its outputs into the AKS integration settings. Run Terraform from the copied project so state and provider downloads stay outside the template.
 
 ## Placement and files
 

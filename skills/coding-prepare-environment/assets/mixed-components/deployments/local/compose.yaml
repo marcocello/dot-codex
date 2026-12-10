@@ -1,0 +1,20 @@
+services:
+  retrieval-api:
+    build: ../retrieval-api
+  website:
+    build:
+      context: ..
+      dockerfile: website/Dockerfile
+  workflows:
+    profiles: [workflows]
+    image: docker.n8n.io/n8nio/n8n:3.5.4
+    depends_on:
+      retrieval-api:
+        condition: service_healthy
+    environment:
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+    volumes:
+      - ../n8n-workflows/workflows/lookup.json:/workflows/lookup.json:ro
+      - ../n8n-workflows/installer/run-sample.sh:/workflows/run-sample.sh:ro
+    entrypoint: ["/bin/sh", "/workflows/run-sample.sh"]

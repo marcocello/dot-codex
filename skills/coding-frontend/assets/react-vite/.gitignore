@@ -1,0 +1,33 @@
+# 1. Ignore everything.
+*
+
+# 2. Allow Git to descend into directories.
+!*/
+
+# 3. Allow repository source and configuration.
+!.gitignore
+!.dockerignore
+!.nvmrc
+!Dockerfile
+!Caddyfile
+!*.md
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/tsconfig.json
+!frontend/components.json
+!.vscode/tasks.json
+!*.html
+!*.css
+!*.ts
+!*.tsx
+!*.svg
+
+# 4. Block generated and private state.
+.env
+.env.*
+.local/
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.tsbuildinfo

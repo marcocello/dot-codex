@@ -1,6 +1,6 @@
 interface:
   display_name: "CODING | Prepare Environment"
   short_description: "Own repository layout, local run tasks, and environment setup."
-  default_prompt: "Use $coding-prepare-environment to select or check repository layout, use the bundled React/FastAPI scaffold for greenfield work, prepare an existing application environment, or scaffold requested Terraform roots using the bundled conventions. Inspect existing projects and propose selective adoption before changing their conventions. Create or preserve .vscode/tasks.json with a fullstack local-run entrypoint. Verify component paths, environment deployment roots, pipeline references, and the resulting setup and run journey."
+  default_prompt: "Use $coding-prepare-environment to inspect the project, fill clear setup gaps from the matching starter or guide, verify the run paths, and report the changes and remaining gaps."
 policy:
   allow_implicit_invocation: true

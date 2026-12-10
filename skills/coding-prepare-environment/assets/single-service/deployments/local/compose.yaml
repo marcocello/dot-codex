@@ -1,0 +1,6 @@
+services:
+  import-worker:
+    build: ../../import-worker
+    command: ["/fixtures/items.csv"]
+    volumes:
+      - ../../import-worker/tests/fixtures:/fixtures:ro

@@ -1,0 +1,7 @@
+services:
+  retrieval-api:
+    image: ${RETRIEVAL_IMAGE:?Set the retrieval image tag or digest}
+    restart: unless-stopped
+  website:
+    image: ${WEBSITE_IMAGE:?Set the website image tag or digest}
+    restart: unless-stopped

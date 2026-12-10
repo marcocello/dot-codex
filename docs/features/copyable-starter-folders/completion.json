@@ -1,0 +1,14 @@
+{
+  "candidate_digest": "7905f0d63c4f1b6e0196d6d73573636cab523b32bbfca3acdc4d489fdc5e5978",
+  "evidence_digest": "a4c8c7bc4b774e1d1be6cdea9b688012cc40ef7b9adf3ad33b15ea9be7531d14",
+  "feature_dir": "docs/features/copyable-starter-folders",
+  "feature_id": "copyable-starter-folders",
+  "implementer": "01a25bb4-d27d-70d1-9eab-b239b3a039e2",
+  "proof_run": "docs/features/copyable-starter-folders/proof/runs/20261209T173456043675Z",
+  "receipt_digest": "003672545fb2532cc2c1d2a91596a5bcc76ab6211e8da3127237497c9c3a73da",
+  "recorded_at": "2026-12-09T17:35:19.437556+00:00",
+  "summary": "Verified direct copies of all five starters, existing destination protection, equivalent legacy output, and separate opt-in CI. Scaffold and task-generation regressions passed. Application runtime was outside this file-copy proof. Native task history is partial capture.",
+  "target": "local-starter-copy",
+  "verdict": "PASS",
+  "version": 1
+}

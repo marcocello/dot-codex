@@ -1,0 +1,20 @@
+services:
+  retrieval-api:
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+  website:
+    depends_on:
+      retrieval-api:
+        condition: service_healthy
+    environment:
+      RETRIEVAL_URL: http://retrieval-api:8000
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:80"
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(file_get_contents('http://127.0.0.1/ask.php?q=hours') === false ? 1 : 0);"]
+      interval: 3s
+      timeout: 5s
+      retries: 10

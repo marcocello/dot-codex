@@ -1,0 +1,38 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "api:install",
+      "type": "process",
+      "command": "uv",
+      "args": ["sync", "--frozen"],
+      "options": {
+        "cwd": "${workspaceFolder}/backend",
+        "env": {"UV_PROJECT_ENVIRONMENT": "${workspaceFolder}/.venv"}
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "api:start",
+      "type": "process",
+      "command": "uv",
+      "args": ["run", "--frozen", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8000", "--reload"],
+      "options": {
+        "cwd": "${workspaceFolder}/backend",
+        "env": {"UV_PROJECT_ENVIRONMENT": "${workspaceFolder}/.venv"}
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "api:check",
+      "type": "process",
+      "command": "uv",
+      "args": ["run", "--frozen", "pytest", "-q"],
+      "options": {
+        "cwd": "${workspaceFolder}/backend",
+        "env": {"UV_PROJECT_ENVIRONMENT": "${workspaceFolder}/.venv"}
+      },
+      "problemMatcher": []
+    }
+  ]
+}

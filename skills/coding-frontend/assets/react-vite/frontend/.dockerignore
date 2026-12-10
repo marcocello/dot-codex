@@ -1,0 +1,10 @@
+*
+!package.json
+!package-lock.json
+!index.html
+!vite.config.ts
+!tsconfig.json
+!playwright.config.ts
+!Caddyfile
+!src/
+!src/**

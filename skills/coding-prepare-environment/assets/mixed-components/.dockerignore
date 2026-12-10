@@ -1,0 +1,9 @@
+*
+!website/
+!website/www/
+!website/www/index.php
+!ask-assistant/
+!ask-assistant/frontend/
+!ask-assistant/frontend/widget.js
+!ask-assistant/gateway/
+!ask-assistant/gateway/ask.php

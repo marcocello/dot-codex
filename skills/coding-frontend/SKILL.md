@@ -34,6 +34,7 @@ The coding lifecycle skills own routing, discovery, fixed acceptance, Goals, rev
 - When Sites legitimately owns construction, follow the Sites skills instead of applying this skill's default baseline.
 
 ## Default UI baseline
+- For a new React/Vite app with no server requirement, copy the [React/Vite starter folder](assets/react-vite/) using the [starter guide](../coding-prepare-environment/references/scaffold.md#select-a-layout). It includes the shadcn-compatible baseline, a browser check, and a static image.
 - Preserve an existing repo design system when one is already established.
 - For new React/Next.js frontend work with no existing design system, use `shadcn/ui` by default.
 - For an admin/dashboard product with no selected starter, consider [satnaing/shadcn-admin](https://github.com/satnaing/shadcn-admin) when its navigation, framework, and components fit the accepted experience. Inspect fit before cloning; a landing page or focused tool may be better served by a smaller scaffold.

@@ -1,32 +1,99 @@
 # Web and API
 
+Copy the [runnable notes starter](../react-fastapi/) folder into a new project.
+
 For a browser application and a separate API, `frontend/` and `backend/` can represent the actual applications. The bundled React/FastAPI scaffold uses:
 
 ```text
-project/
+web-api/
+├── .vscode/
+│   ├── extensions.json
+│   ├── settings.json
+│   └── tasks.json
 ├── backend/
 │   ├── app/
+│   │   ├── api/
+│   │   │   ├── __init__.py
+│   │   │   └── routes.py
+│   │   ├── __init__.py
+│   │   ├── db.py
+│   │   ├── log.py
+│   │   ├── main.py
+│   │   ├── models.py
+│   │   ├── schemas.py
+│   │   └── settings.py
+│   ├── migrations/
+│   │   ├── versions/
+│   │   │   └── 0001_create_notes.py
+│   │   ├── env.py
+│   │   └── script.py.mako
 │   ├── tests/
+│   │   ├── test_api.py
+│   │   └── test_logging.py
+│   ├── .dockerignore
+│   ├── .python-version
+│   ├── Dockerfile
+│   ├── alembic.ini
+│   ├── check.sh
 │   ├── pyproject.toml
-│   ├── uv.lock
-│   └── Dockerfile
+│   └── uv.lock
+├── deployments/
+│   ├── dev/
+│   │   ├── .env.example
+│   │   ├── Caddyfile
+│   │   ├── compose.yaml
+│   │   └── smoke.py
+│   ├── prod/
+│   │   ├── k8s/
+│   │   │   ├── README.md
+│   │   │   ├── backend-service.json
+│   │   │   ├── backend.json
+│   │   │   ├── db-service.json
+│   │   │   ├── db.json
+│   │   │   ├── ingress.json
+│   │   │   ├── migrate.json
+│   │   │   ├── web-config.json
+│   │   │   ├── web-service.json
+│   │   │   └── web.json
+│   │   ├── .env.example
+│   │   ├── Caddyfile.production
+│   │   └── compose.yaml
+│   ├── compose.base.yaml
+│   ├── render_k8s.py
+│   └── setup.py
+├── docs/
+│   └── README.md
 ├── frontend/
 │   └── app/
 │       ├── src/
+│       │   ├── components/
+│       │   │   └── ui/
+│       │   │       └── button.tsx
+│       │   ├── lib/
+│       │   │   ├── api.ts
+│       │   │   └── utils.ts
+│       │   ├── App.tsx
+│       │   ├── main.tsx
+│       │   └── styles.css
 │       ├── tests/
-│       ├── package.json
+│       │   └── notes.spec.ts
+│       ├── .dockerignore
+│       ├── .nvmrc
+│       ├── Dockerfile
+│       ├── check.sh
+│       ├── components.json
+│       ├── index.html
 │       ├── package-lock.json
-│       └── Dockerfile
-├── deployments/
-│   ├── compose.base.yaml
-│   ├── dev/compose.yaml
-│   └── prod/compose.yaml
-├── docs/
-├── .vscode/tasks.json
+│       ├── package.json
+│       ├── playwright.config.ts
+│       ├── tsconfig.json
+│       └── vite.config.ts
 └── .gitignore
 ```
 
-API commands run from `backend/`; browser package commands run from `frontend/app/`. Follow the [scaffold guide](../../references/scaffold.md) for its actual setup, commands, and environment loading. The copier's existing paths and entrypoints do not change when another project chooses a different layout.
+For a project that uses GitHub Actions, copy the [optional workflow](../../references/scaffold.md#optional-github-actions-workflow) into `.github/workflows/ci.yml`.
+
+API commands run from `backend/`. Browser package commands run from `frontend/app/`. Follow the [starter guide](../../references/scaffold.md#react-and-fastapi) for setup, commands, and environment loading.
 
 A project can instead use root `api/` and `web/` components when that is established or selected. Keep manifests, Dockerfiles, tests, and component utilities with the selected applications. Add a root `worker/` only for a real separate worker responsibility; do not nest unrelated services under `backend/` solely because they run server-side.
 

@@ -400,10 +400,9 @@
     {
       "label": "smoke",
       "type": "process",
-      "command": "bash",
+      "command": "python3",
       "args": [
-        "-c",
-        "python3 deployments/dev/smoke.py \"http://127.0.0.1:${WEB_PORT:-8080}\""
+        "deployments/dev/smoke.py"
       ],
       "options": {
         "cwd": "${workspaceFolder}",

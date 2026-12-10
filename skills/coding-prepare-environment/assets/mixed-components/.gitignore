@@ -1,0 +1,23 @@
+# Ignore by default and allow repository source.
+*
+!*/
+!.gitignore
+!.dockerignore
+!Dockerfile
+!*.py
+!*.php
+!*.js
+!*.sh
+!*.md
+!*.yaml
+!retrieval-api/app/answers.json
+!n8n-workflows/workflows/lookup.json
+!.vscode/tasks.json
+
+# Keep generated and private state local.
+.local/
+.n8n/
+.venv/
+__pycache__/
+.env
+.env.*

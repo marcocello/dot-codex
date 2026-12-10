@@ -1,0 +1,14 @@
+{
+  "candidate_digest": "d3fd3c2508fae75e9a0516d22cc773deaa9a2f0f4c326f1e97d550822b06e38d",
+  "evidence_digest": "9e85e5fd71962dc6e9fc9762b8ac96800d2cb09f365db107f3fe6803ff46db28",
+  "feature_dir": "docs/features/runnable-layout-assets",
+  "feature_id": "runnable-layout-assets",
+  "implementer": "01a25734-1915-7dd0-838d-203443c52c4b",
+  "proof_run": "docs/features/runnable-layout-assets/proof/runs/20261208T200253034401Z",
+  "receipt_digest": "f19c184869f4f1d6f68042c687ac2d61f6e6870217d0c6d9f7f4f5093e9d4907",
+  "recorded_at": "2026-12-08T20:03:51.470332+00:00",
+  "summary": "Fresh generated layouts verified on the local host and Docker. The worker saved expected JSON and preserved an earlier result on invalid input. The mixed gateway and disposable n8n workflow queried retrieval, and the same app path worked with release images. The default matched explicit web-api and the app saved and read a note. VS Code task commands were checked through the shell.",
+  "target": "local-worktree",
+  "verdict": "PASS",
+  "version": 1
+}

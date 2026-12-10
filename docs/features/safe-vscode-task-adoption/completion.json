@@ -1,0 +1,14 @@
+{
+  "candidate_digest": "9b57926c34f0ae87d84ecfc57f5ad557690f10cf7a7a790a8b1fcf1e1ca33bed",
+  "evidence_digest": "d8b006970ab49e2d2cda77b6469e7ac8bf1e0336cdcab05c9705e39d2d276371",
+  "feature_dir": "docs/features/safe-vscode-task-adoption",
+  "feature_id": "safe-vscode-task-adoption",
+  "implementer": "01a25734-1915-7dd0-838d-203443c52c4b",
+  "proof_run": "docs/features/safe-vscode-task-adoption/proof/runs/20261208T195514562157Z",
+  "receipt_digest": "6626a475c25b3cfa69b341f5c56bc67a10e403d56f2e856b52896126655f754a",
+  "recorded_at": "2026-12-08T19:55:28.286968+00:00",
+  "summary": "The public generator preview and apply preserved JSONC, reused startup commands and labels, and refused an unresolved entry point. The generated Compose smoke task and host migration also succeeded on remapped ports in a disposable local runtime.",
+  "target": "local-worktree",
+  "verdict": "PASS",
+  "version": 1
+}

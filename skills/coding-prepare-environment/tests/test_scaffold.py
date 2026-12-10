@@ -1,6 +1,7 @@
 """Exercise scaffold layout, preservation, setup, rendering, and Git visibility."""
 
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -11,6 +12,37 @@ SCRIPT = Path(__file__).resolve().parents[1] / "scripts/scaffold.py"
 
 
 class ScaffoldTests(unittest.TestCase):
+    def test_documented_trees_match_generated_starters(self):
+        examples = SCRIPT.parents[1] / "assets" / "layouts"
+        layouts = set()
+        with tempfile.TemporaryDirectory() as directory:
+            for guide in ("single-service", "web-api", "mixed-components"):
+                for tree in re.findall(r"```text\n(.*?)\n```", (examples / f"{guide}.md").read_text(), re.S):
+                    root, *entries = tree.splitlines()
+                    layout = root.removesuffix("/")
+                    with self.subTest(layout=layout):
+                        self.assertNotIn(layout, layouts)
+                        layouts.add(layout)
+                        target = Path(directory) / layout
+                        subprocess.run(
+                            [sys.executable, str(SCRIPT), str(target), "--layout", layout],
+                            check=True, capture_output=True,
+                        )
+                        parents = [Path()]
+                        expected = set()
+                        for entry in entries:
+                            prefix, name = re.fullmatch(r"((?:│   |    )*)(?:├── |└── )(.+)", entry).groups()
+                            depth = len(prefix) // 4
+                            path = parents[depth] / name.rstrip("/")
+                            parents[depth + 1:] = [path]
+                            expected.add(path.as_posix() + ("/" if name.endswith("/") else ""))
+                        actual = {
+                            path.relative_to(target).as_posix() + ("/" if path.is_dir() else "")
+                            for path in target.rglob("*")
+                        }
+                        self.assertEqual(expected, actual)
+        self.assertEqual(layouts, {"fastapi", "react-vite", "single-service", "web-api", "mixed-components"})
+
     def test_generated_root_and_private_setup(self):
         with tempfile.TemporaryDirectory(prefix="scaffold test ") as directory:
             target = Path(directory) / "new project"

@@ -1,0 +1,14 @@
+{
+  "candidate_digest": "9359404b9208647a9f138faeea91d982528ecd2ae574b69394dbcf1f52eaa1ef",
+  "evidence_digest": "fa53ff5885e77cec9303b061bdb3067af57a8abf2b468895e60163054fb6cd8f",
+  "feature_dir": "docs/features/azure-aks-starter",
+  "feature_id": "azure-aks-starter",
+  "implementer": "01a25734-1915-7dd0-838d-203443c52c4b",
+  "proof_run": "docs/features/azure-aks-starter/proof/runs/20261210T083510455579Z",
+  "receipt_digest": "d1a7ca76730c7ce1178350530edb257a5bfdc8f7d137897bb737c98f2b229169",
+  "recorded_at": "2026-12-10T08:35:44.590738+00:00",
+  "summary": "The copied roots use distinct state keys. Both validate with real provider schemas. Mocked cases exercise registry creation and outputs, existing and created admin groups, configured identity scopes, both Key Vault access modes, and standalone state bootstrap. Live permissions and provisioning remain unverified.",
+  "target": "local-worktree",
+  "verdict": "PASS",
+  "version": 1
+}

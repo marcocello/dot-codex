@@ -1,4 +1,4 @@
-name: ${COMPOSE_PROJECT_NAME:?Run python3 deployments/setup.py for this environment first}
+name: ${COMPOSE_PROJECT_NAME:?Run python3 deployments/local/setup.py for this environment first}
 
 x-logging: &logging
   driver: json-file
@@ -13,7 +13,7 @@ services:
     environment:
       POSTGRES_DB: app
       POSTGRES_USER: app
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run python3 deployments/setup.py for this environment first}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run python3 deployments/local/setup.py for this environment first}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -25,7 +25,7 @@ services:
 
   migrate:
     logging: *logging
-    build: ../backend
+    build: ../../backend
     environment: &api_environment
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
       LOG_FORMAT: ${LOG_FORMAT:-json}
@@ -37,7 +37,7 @@ services:
 
   backend:
     logging: *logging
-    build: ../backend
+    build: ../../backend
     environment: *api_environment
     depends_on:
       migrate:
@@ -52,7 +52,7 @@ services:
 
   web:
     logging: *logging
-    build: ../frontend/app
+    build: ../../frontend/app
     depends_on:
       backend:
         condition: service_healthy

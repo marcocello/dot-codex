@@ -6,7 +6,7 @@
       "type": "process",
       "command": "python3",
       "args": [
-        "deployments/setup.py"
+        "deployments/local/setup.py"
       ],
       "options": {
         "cwd": "${workspaceFolder}",
@@ -68,11 +68,11 @@
       "args": [
         "compose",
         "--env-file",
-        "deployments/dev/.env",
+        "deployments/local/.env",
         "-f",
-        "deployments/compose.base.yaml",
+        "deployments/local/compose.base.yaml",
         "-f",
-        "deployments/dev/compose.yaml",
+        "deployments/local/compose.yaml",
         "up",
         "-d",
         "--wait",
@@ -288,11 +288,11 @@
       "args": [
         "compose",
         "--env-file",
-        "deployments/dev/.env",
+        "deployments/local/.env",
         "-f",
-        "deployments/compose.base.yaml",
+        "deployments/local/compose.base.yaml",
         "-f",
-        "deployments/dev/compose.yaml",
+        "deployments/local/compose.yaml",
         "up",
         "--build",
         "-d",
@@ -320,11 +320,11 @@
       "args": [
         "compose",
         "--env-file",
-        "deployments/dev/.env",
+        "deployments/local/.env",
         "-f",
-        "deployments/compose.base.yaml",
+        "deployments/local/compose.base.yaml",
         "-f",
-        "deployments/dev/compose.yaml",
+        "deployments/local/compose.yaml",
         "down"
       ],
       "options": {
@@ -346,11 +346,11 @@
       "args": [
         "compose",
         "--env-file",
-        "deployments/dev/.env",
+        "deployments/local/.env",
         "-f",
-        "deployments/compose.base.yaml",
+        "deployments/local/compose.base.yaml",
         "-f",
-        "deployments/dev/compose.yaml",
+        "deployments/local/compose.yaml",
         "logs",
         "--follow",
         "--tail=100"
@@ -378,11 +378,11 @@
       "args": [
         "compose",
         "--env-file",
-        "deployments/dev/.env",
+        "deployments/local/.env",
         "-f",
-        "deployments/compose.base.yaml",
+        "deployments/local/compose.base.yaml",
         "-f",
-        "deployments/dev/compose.yaml",
+        "deployments/local/compose.yaml",
         "ps"
       ],
       "options": {
@@ -402,7 +402,7 @@
       "type": "process",
       "command": "python3",
       "args": [
-        "deployments/dev/smoke.py"
+        "deployments/local/smoke.py"
       ],
       "options": {
         "cwd": "${workspaceFolder}",

@@ -1,0 +1,75 @@
+# Manual validation is the default. Deployment requires an explicit parameter and protected environment.
+trigger: none
+pr: none
+
+parameters:
+  - name: action
+    type: string
+    default: validate
+    values: [validate, deploy]
+  - name: target
+    type: string
+    default: dev
+    values: [dev, prod]
+
+pool:
+  vmImage: ubuntu-latest
+
+stages:
+  - stage: Validate
+    jobs:
+      - job: Build
+        steps:
+          - checkout: self
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: '3.13'
+          - task: NodeTool@0
+            inputs:
+              versionSpec: '22.x'
+          - bash: |
+              set -euo pipefail
+              python3 -m pip install 'uv==0.9.5'
+              UV_PROJECT_ENVIRONMENT="$PWD/.venv" uv sync --project backend --frozen
+              npm --prefix frontend/app ci
+              bash backend/check.sh
+              bash frontend/app/check.sh
+              docker build -t app-backend:validate backend
+              docker build -t app-web:validate frontend/app
+              for env in dev prod; do
+                python3 deployments/local/render_k8s.py --environment "$env" \
+                  --backend-image example.invalid/app/backend:validate \
+                  --web-image example.invalid/app/web:validate \
+                  --domain app.example.com --namespace app --release validate \
+                  --ingress-class nginx --output "${AGENT_TEMPDIRECTORY}/rendered-$env"
+              done
+            displayName: Check components, build images and render both environments
+  - ${{ if eq(parameters.action, 'deploy') }}:
+      - stage: Deploy
+        dependsOn: Validate
+        variables:
+          - group: app-${{ parameters.target }}
+        jobs:
+          - deployment: Release
+            environment: app-${{ parameters.target }}
+            strategy:
+              runOnce:
+                deploy:
+                  steps:
+                    - checkout: self
+                    - task: AzureCLI@2
+                      displayName: Publish and deploy selected environment
+                      inputs:
+                        azureSubscription: $(azureServiceConnection)
+                        scriptType: bash
+                        scriptLocation: inlineScript
+                        inlineScript: bash pipelines/release.sh
+                      env:
+                        TARGET_ENV: ${{ parameters.target }}
+                        REGISTRY_NAME: $(registryName)
+                        RESOURCE_GROUP: $(resourceGroup)
+                        CLUSTER_NAME: $(clusterName)
+                        APP_NAMESPACE: $(appNamespace)
+                        APP_DOMAIN: $(appDomain)
+                        INGRESS_CLASS: $(ingressClass)
+                        RELEASE_ID: $(Build.BuildId)

@@ -31,11 +31,11 @@ The web/API starter contains a replaceable notes example in `backend/` and `fron
 
 From the copied repository root:
 
-    python3 deployments/setup.py
-    docker compose --env-file deployments/dev/.env -f deployments/compose.base.yaml -f deployments/dev/compose.yaml up --build -d --wait
-    python3 deployments/dev/smoke.py
+    python3 deployments/local/setup.py
+    docker compose --env-file deployments/local/.env -f deployments/local/compose.base.yaml -f deployments/local/compose.yaml up --build -d --wait
+    python3 deployments/local/smoke.py
 
-Open http://127.0.0.1:8080. VS Code's `fullstack` task runs the same setup and Compose startup. The setup script creates deployments/dev/.env once with mode 0600 and preserves it on subsequent runs. Stop the stack with `containers:down` and keep the database volume. The optional `fullstack:host` task starts both host servers for hot reload.
+Open http://127.0.0.1:8080. VS Code's `fullstack` task runs the same setup and Compose startup. The setup script creates deployments/local/.env once with mode 0600 and preserves it on subsequent runs. Stop the stack with `containers:down` and keep the database volume. The optional `fullstack:host` task starts both host servers for hot reload.
 
 Use disposable or development data for the smoke check. It verifies the frontend, API readiness, validation failure, and a saved note through the web entry point. Restart the stack and read back the same note when proving persistence across startup.
 
@@ -43,11 +43,15 @@ Run bash backend/check.sh and bash frontend/app/check.sh. Install the locked Pla
 
 ### Deployment assets
 
-The shared Compose base is deployments/compose.base.yaml. Development and production overlays live in deployments/dev/compose.yaml and deployments/prod/compose.yaml. Invoke Compose with an explicit --env-file and both files. Relative build contexts and Caddy mounts resolve from deployments/, the first Compose file's directory. The backend and frontend Dockerfiles stay with their components. The frontend image receives the selected Caddyfile at runtime through the environment overlay.
+This starter's `deployments/local/compose.yaml` runs the application locally; its name does not make it the remote dev environment. The local assembly is under `deployments/local/`; dev and prod each contain `tf/` and `k8s/`. Adapt the [environment infrastructure reference](../assets/environment-infrastructure/README.md) for dev and prod. Select the provider before creating provider-specific resources and report pending configuration. Preserve a working production Compose path where it is still used until migration is authorized; identify it as an exception. During a read-only review, report the differences without creating files.
 
-The production setup command is python3 deployments/setup.py --environment prod. It creates deployments/prod/.env with a generated database password and blank deployment values. The operator must set the domain and authentication values before running the production Compose pair. Publishing or rolling out requires authorization.
+The starter includes a manual Azure pipeline in `pipelines/` for build, image publication, migration and Kubernetes rollout. Configure its environment groups and service connection as described in `pipelines/README.md`. The Terraform and pipeline assets require target-specific settings and separate authorization before provisioning or deployment. Local validation does not prove a Kubernetes rollout. Keep existing CI in place until migration is authorized.
 
-The Kubernetes templates live under deployments/prod/k8s. Render them locally with deployments/render_k8s.py and explicit image, domain, namespace, release, ingress class, and output flags. An environment without manifests fails before creating output. Review deployment order in deployments/prod/k8s/README.md. Rendering does not contact a cluster.
+The shared Compose base is deployments/local/compose.base.yaml. Local and production-like preview overlays live in deployments/local/compose.yaml and deployments/local/production-preview/compose.yaml. Invoke Compose with an explicit --env-file and both files. Relative build contexts and Caddy mounts resolve from deployments/local/, the first Compose file's directory. The backend and frontend Dockerfiles stay with their components. The frontend image receives the selected Caddyfile at runtime through the environment overlay.
+
+The production setup command is python3 deployments/local/setup.py --environment prod. It creates deployments/local/production-preview/.env with a generated database password and blank deployment values. The operator must set the domain and authentication values before running the production Compose pair. Publishing or rolling out requires authorization.
+
+The Kubernetes templates live under deployments/prod/k8s. Render them locally with deployments/local/render_k8s.py and explicit image, domain, namespace, release, ingress class, and output flags. An environment without manifests fails before creating output. Review deployment order in deployments/prod/k8s/README.md. Rendering does not contact a cluster.
 
 ### Optional GitHub Actions workflow
 

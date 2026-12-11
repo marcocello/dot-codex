@@ -13,6 +13,8 @@
 !*.md
 !*.py
 !*.toml
+!*.tf
+!.terraform.lock.hcl
 !*.lock
 !*.ini
 !*.mako
@@ -52,6 +54,11 @@ coverage/
 test-results/
 playwright-report/
 .cache/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
 .env
 .env.*
 !.env.example

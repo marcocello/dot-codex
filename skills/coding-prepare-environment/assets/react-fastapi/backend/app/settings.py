@@ -8,7 +8,7 @@ from sqlalchemy import URL
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=Path(__file__).resolve().parents[2] / "deployments" / "dev" / ".env",
+        env_file=Path(__file__).resolve().parents[2] / "deployments" / "local" / ".env",
         extra="ignore"
     )
 

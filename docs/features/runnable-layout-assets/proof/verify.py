@@ -135,15 +135,15 @@ def verify_web_api(project, env, project_name):
         sock.bind(("127.0.0.1", 0))
         port = str(sock.getsockname()[1])
     env = dict(env, WEB_PORT="0", DB_PORT=port, COMPOSE_PROJECT_NAME=project_name)
-    run(sys.executable, "deployments/setup.py", cwd=project, env=env)
+    run(sys.executable, "deployments/local/setup.py", cwd=project, env=env)
     prefix = [
-        "docker", "compose", "--env-file", "deployments/dev/.env",
-        "-f", "deployments/compose.base.yaml", "-f", "deployments/dev/compose.yaml",
+        "docker", "compose", "--env-file", "deployments/local/.env",
+        "-f", "deployments/local/compose.base.yaml", "-f", "deployments/local/compose.yaml",
     ]
     try:
         run(*prefix, "up", "--build", "-d", "--wait", "--wait-timeout", "75", cwd=project, env=env)
         url = service_url(prefix, project, env, "web", 80)
-        run(sys.executable, "deployments/dev/smoke.py", url, cwd=project, env=env)
+        run(sys.executable, "deployments/local/smoke.py", url, cwd=project, env=env)
     finally:
         run(*prefix, "down", "--volumes", "--rmi", "local", cwd=project, env=env, check=False)
     print("Web/API layout passed the existing note smoke check", flush=True)

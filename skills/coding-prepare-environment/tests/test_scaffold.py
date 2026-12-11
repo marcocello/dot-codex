@@ -12,6 +12,18 @@ SCRIPT = Path(__file__).resolve().parents[1] / "scripts/scaffold.py"
 
 
 class ScaffoldTests(unittest.TestCase):
+    def test_assets_do_not_contain_personal_paths_or_email_addresses(self):
+        assets = SCRIPT.parents[1] / "assets"
+        personal = re.compile(r"(?i)(?:/users/[^/\s]+/|/home/[^/\s]+/|[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,})")
+        for path in assets.rglob("*"):
+            if not path.is_file():
+                continue
+            try:
+                content = path.read_text()
+            except (UnicodeDecodeError, OSError):
+                continue
+            self.assertIsNone(personal.search(content), path)
+
     def test_documented_trees_match_generated_starters(self):
         examples = SCRIPT.parents[1] / "assets" / "layouts"
         layouts = set()
@@ -52,7 +64,7 @@ class ScaffoldTests(unittest.TestCase):
             self.assertEqual(run.returncode, 0, run.stderr)
             self.assertEqual(
                 {path.name for path in target.iterdir()},
-                {".vscode", "backend", "frontend", "docs", "deployments", ".gitignore"},
+                {".vscode", "backend", "frontend", "docs", "deployments", "pipelines", ".gitignore"},
             )
             for relative in (
                 "backend/app/main.py",
@@ -62,17 +74,29 @@ class ScaffoldTests(unittest.TestCase):
                 "frontend/app/Dockerfile",
                 "frontend/app/.dockerignore",
                 "docs/README.md",
-                "deployments/compose.base.yaml",
-                "deployments/dev/compose.yaml",
-                "deployments/dev/.env.example",
-                "deployments/prod/compose.yaml",
+                "deployments/local/compose.base.yaml",
+                "deployments/local/compose.yaml",
+                "deployments/local/.env.example",
+                "deployments/local/production-preview/compose.yaml",
                 "deployments/prod/k8s/migrate.json",
+                "deployments/dev/tf/main.tf",
+                "deployments/prod/tf/main.tf",
+                "pipelines/azure-pipelines.yml",
+                "pipelines/release.sh",
                 ".vscode/tasks.json",
             ):
                 self.assertTrue((target / relative).is_file(), relative)
             self.assertFalse((target / ".venv").exists())
-            self.assertFalse((target / "deployments/dev/.env").exists())
+            self.assertFalse((target / "deployments/local/.env").exists())
             self.assertFalse((target / ".github").exists())
+            self.assertEqual({p.name for p in (target / "deployments").iterdir()}, {"local", "dev", "prod"})
+            for environment in ("dev", "prod"):
+                self.assertEqual({p.name for p in (target / "deployments" / environment).iterdir()}, {"tf", "k8s"})
+            check = subprocess.run(
+                [sys.executable, str(SCRIPT.parent / "check_structure.py"), str(target)],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(check.returncode, 0, check.stdout)
 
             tasks = {
                 task["label"]: task
@@ -89,9 +113,9 @@ class ScaffoldTests(unittest.TestCase):
             self.assertEqual(start["dependsOn"], ["setup:env"])
             self.assertEqual(tasks["fullstack:host"]["dependsOn"], ["frontend", "backend"])
 
-            setup = [sys.executable, str(target / "deployments/setup.py")]
+            setup = [sys.executable, str(target / "deployments/local/setup.py")]
             subprocess.run(setup, check=True, capture_output=True)
-            env_path = target / "deployments/dev/.env"
+            env_path = target / "deployments/local/.env"
             env = env_path.read_bytes()
             subprocess.run(setup, check=True, capture_output=True)
             self.assertEqual(env_path.read_bytes(), env)
@@ -99,7 +123,7 @@ class ScaffoldTests(unittest.TestCase):
             subprocess.run(
                 setup + ["--environment", "prod"], check=True, capture_output=True
             )
-            prod = (target / "deployments/prod/.env").read_text()
+            prod = (target / "deployments/local/production-preview/.env").read_text()
             dev_name = next(
                 line
                 for line in env.decode().splitlines()
@@ -113,13 +137,13 @@ class ScaffoldTests(unittest.TestCase):
             self.assertNotEqual(dev_name, prod_name)
             self.assertEqual(
                 {path.name for path in target.iterdir()},
-                {".vscode", "backend", "frontend", "docs", "deployments", ".gitignore"},
+                {".vscode", "backend", "frontend", "docs", "deployments", "pipelines", ".gitignore"},
             )
 
             render_output = Path(directory) / "rendered"
             render = [
                 sys.executable,
-                str(target / "deployments/render_k8s.py"),
+                str(target / "deployments/local/render_k8s.py"),
                 "--backend-image",
                 "registry.example/backend:r1",
                 "--web-image",
@@ -166,8 +190,10 @@ class ScaffoldTests(unittest.TestCase):
                 "backend/uv.lock",
                 "frontend/app/src/App.tsx",
                 "frontend/app/.dockerignore",
-                "deployments/dev/.env.example",
+                "deployments/local/.env.example",
                 "deployments/prod/k8s/web-config.json",
+                "deployments/dev/tf/main.tf",
+                "pipelines/azure-pipelines.yml",
                 ".vscode/tasks.json",
                 "docs/README.md",
             ):
@@ -181,7 +207,8 @@ class ScaffoldTests(unittest.TestCase):
                     relative,
                 )
             for relative in (
-                "deployments/dev/.env",
+                "deployments/local/.env",
+                "deployments/dev/tf/terraform.tfstate",
                 "frontend/app/node_modules/x.js",
                 ".venv/lib/example.py",
             ):

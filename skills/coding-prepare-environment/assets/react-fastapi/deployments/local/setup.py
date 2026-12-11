@@ -9,11 +9,11 @@ from pathlib import Path
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--environment", choices=("dev", "prod"), default="dev")
+    parser.add_argument("--environment", choices=("local", "prod"), default="local")
     args = parser.parse_args()
 
-    root = Path(__file__).resolve().parents[1]
-    directory = root / "deployments" / args.environment
+    root = Path(__file__).resolve().parents[2]
+    directory = root / "deployments" / "local" / ("production-preview" if args.environment == "prod" else "")
     destination = directory / ".env"
     content = (directory / ".env.example").read_text()
     password = secrets.token_urlsafe(32)
@@ -23,7 +23,7 @@ def main() -> None:
         "COMPOSE_PROJECT_NAME=\n", f"COMPOSE_PROJECT_NAME={project_name}\n"
     )
     content = content.replace("POSTGRES_PASSWORD=\n", f"POSTGRES_PASSWORD={password}\n")
-    if args.environment == "dev":
+    if args.environment == "local":
         port = int(os.environ.get("DB_PORT", "5432"))
         if not 1 <= port <= 65535:
             raise SystemExit("DB_PORT must be between 1 and 65535")
@@ -31,11 +31,11 @@ def main() -> None:
     try:
         fd = os.open(destination, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
     except FileExistsError:
-        print(f"Existing deployments/{args.environment}/.env preserved.")
+        print(f"Existing {destination.relative_to(root)} preserved.")
         return
     with os.fdopen(fd, "w") as output:
         output.write(content)
-    print(f"Created deployments/{args.environment}/.env (mode 0600).")
+    print(f"Created {destination.relative_to(root)} (mode 0600).")
 
 
 if __name__ == "__main__":

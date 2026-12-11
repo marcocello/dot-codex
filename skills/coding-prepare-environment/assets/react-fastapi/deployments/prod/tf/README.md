@@ -1,0 +1,7 @@
+# Azure infrastructure
+
+This root creates a resource group, an AKS cluster, a private-image registry and the kubelet's `AcrPull` assignment. It creates billable resources. The Kubernetes templates use the cluster's default storage class for PostgreSQL; this root does not install an ingress controller, issue TLS certificates, create application secrets, or configure backups. Review availability, network exposure, authentication, backup and recovery before use. The single-node, single-database baseline is not highly available.
+
+Replace every `REPLACE` value and the project identifier in `main.tf`. Set Azure authentication and `ARM_SUBSCRIPTION_ID` in the operator environment. Initialize a pre-existing, access-controlled Azure Storage backend using `terraform init` with `-backend-config` for `resource_group_name`, `storage_account_name`, `container_name`, and a distinct `key` for this environment. Keep backend state secure. Run `terraform fmt -check`, `terraform validate`, and review a plan in the selected subscription before any separately authorized apply. Do not copy real values or state into source control.
+
+The associated `k8s/` directory describes application workloads. Configure an ingress controller, domain, `app-tls` TLS secret, and `app-secrets` in the intended namespace independently. Supply the root outputs and matching environment settings to the manual Azure pipeline. The pipeline does not run Terraform.

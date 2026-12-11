@@ -18,13 +18,13 @@ Environment files follow the established repository layout or the greenfield com
 Order of preference:
 
 1. Existing `.env*` required by the app.
-2. Closest checked-in example, such as `deployments/dev/.env.example`, `backend/.env.example`, `frontend/app/.env.local.example`, or `wp-config-sample.php`.
+2. Closest checked-in example, such as `deployments/local/.env.example`, `backend/.env.example`, `frontend/app/.env.local.example`, or `wp-config-sample.php`.
 3. Documentation that lists required keys.
 4. A blocker report listing missing keys or files.
 
 Python backend convention:
 
-- Use the selected component's `.env` when the application expects a component-local env file; `backend/.env` is one example. The bundled starter explicitly reads `deployments/dev/.env` for host development. Preserve established alternatives such as root `.env`.
+- Use the selected component's `.env` when the application expects a component-local env file; `backend/.env` is one example. The bundled starter explicitly reads `deployments/local/.env` for host development. Preserve established alternatives such as root `.env`.
 - If the selected component env file is missing, copy its closest checked-in example without overwriting an existing file.
 - If only root `.env.example` exists, use it only when repo docs or code clearly read root `.env`.
 - Do not move env files between root and component directories without an explicit repo pattern.

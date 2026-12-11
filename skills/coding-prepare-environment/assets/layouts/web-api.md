@@ -39,11 +39,6 @@ web-api/
 │   └── uv.lock
 ├── deployments/
 │   ├── dev/
-│   │   ├── .env.example
-│   │   ├── Caddyfile
-│   │   ├── compose.yaml
-│   │   └── smoke.py
-│   ├── prod/
 │   │   ├── k8s/
 │   │   │   ├── README.md
 │   │   │   ├── backend-service.json
@@ -55,12 +50,38 @@ web-api/
 │   │   │   ├── web-config.json
 │   │   │   ├── web-service.json
 │   │   │   └── web.json
+│   │   └── tf/
+│   │       ├── .terraform.lock.hcl
+│   │       ├── README.md
+│   │       └── main.tf
+│   ├── local/
+│   │   ├── production-preview/
+│   │   │   ├── .env.example
+│   │   │   ├── Caddyfile.production
+│   │   │   └── compose.yaml
 │   │   ├── .env.example
-│   │   ├── Caddyfile.production
-│   │   └── compose.yaml
-│   ├── compose.base.yaml
-│   ├── render_k8s.py
-│   └── setup.py
+│   │   ├── Caddyfile
+│   │   ├── compose.base.yaml
+│   │   ├── compose.yaml
+│   │   ├── render_k8s.py
+│   │   ├── setup.py
+│   │   └── smoke.py
+│   └── prod/
+│       ├── k8s/
+│       │   ├── README.md
+│       │   ├── backend-service.json
+│       │   ├── backend.json
+│       │   ├── db-service.json
+│       │   ├── db.json
+│       │   ├── ingress.json
+│       │   ├── migrate.json
+│       │   ├── web-config.json
+│       │   ├── web-service.json
+│       │   └── web.json
+│       └── tf/
+│           ├── .terraform.lock.hcl
+│           ├── README.md
+│           └── main.tf
 ├── docs/
 │   └── README.md
 ├── frontend/
@@ -88,6 +109,10 @@ web-api/
 │       ├── playwright.config.ts
 │       ├── tsconfig.json
 │       └── vite.config.ts
+├── pipelines/
+│   ├── README.md
+│   ├── azure-pipelines.yml
+│   └── release.sh
 └── .gitignore
 ```
 

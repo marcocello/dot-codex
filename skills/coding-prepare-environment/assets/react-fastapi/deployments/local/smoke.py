@@ -14,8 +14,8 @@ from urllib.request import Request, urlopen
 def compose_url() -> str:
     address = subprocess.check_output(
         [
-            "docker", "compose", "--env-file", "deployments/dev/.env",
-            "-f", "deployments/compose.base.yaml", "-f", "deployments/dev/compose.yaml",
+            "docker", "compose", "--env-file", "deployments/local/.env",
+            "-f", "deployments/local/compose.base.yaml", "-f", "deployments/local/compose.yaml",
             "port", "web", "80",
         ],
         cwd=Path(__file__).resolve().parents[2],

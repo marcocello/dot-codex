@@ -62,11 +62,6 @@ kind = "owned"
 path = "coding-review-workflow"
 
 [[skills]]
-name = "coding-explain-kit"
-kind = "owned"
-path = "coding-explain-kit"
-
-[[skills]]
 name = "coding-product-partner"
 kind = "owned"
 path = "coding-product-partner"

@@ -10,6 +10,7 @@ def main() -> int:
     parser.add_argument("root", type=Path, help="Repository root to inspect")
     parser.add_argument("--environment", action="append", default=[], help="Additional named deployment environment")
     parser.add_argument("--allow-root", action="append", default=[], help="Explicitly accepted additional root entry")
+    parser.add_argument("--tooling", action="append", default=[], help="Accepted shared tooling directory directly under deployments/")
     args = parser.parse_args()
     root = args.root.resolve()
     if not root.is_dir():
@@ -17,10 +18,15 @@ def main() -> int:
     environments = {"local", "dev", "prod", *args.environment}
     if any(not item or item in (".", "..") or "/" in item or "\\" in item for item in environments):
         parser.error("environment must be a single directory name")
+    tooling = set(args.tooling)
+    if tooling & environments or any(not item or item in (".", "..") or "/" in item or "\\" in item for item in tooling):
+        parser.error("tooling must be a separate directory name, outside the selected environments")
     expected_root = {"apps", "app", "backend", "frontend", "deployments", "docs", "pipelines", ".git", ".gitignore", ".vscode", "AGENTS.md", "AGENTS.override.md", ".agents", ".codex", ".venv", "node_modules", ".DS_Store", *args.allow_root}
     errors = []
     warnings = []
     for path in sorted(root.iterdir()):
+        if path.is_dir() and path.name in {".ruff_cache", ".mypy_cache", ".pytest_cache", "__pycache__"}:
+            continue
         if path.name not in expected_root:
             warnings.append(f"root entry needs ownership review: {path.name}")
     deployments = root / "deployments"
@@ -28,6 +34,8 @@ def main() -> int:
         errors.append("missing deployments/")
     else:
         for path in sorted(deployments.iterdir()):
+            if path.name in tooling and path.is_dir():
+                continue
             if path.name not in environments:
                 errors.append(f"unexpected deployments entry: {path.name}")
         for environment in sorted(environments):

@@ -13,6 +13,12 @@ mock_provider "azuread" {
 }
 
 mock_provider "azurerm" {
+  mock_resource "azurerm_subnet" {
+    defaults = {
+      id = "/subscriptions/00000000-0000-4000-8000-000000000000/resourceGroups/prod-infrastructure-aks-rg/providers/Microsoft.Network/virtualNetworks/test/subnets/system"
+    }
+  }
+
   mock_resource "azurerm_resource_group" {
     defaults = {
       id = "/subscriptions/00000000-0000-4000-8000-000000000000/resourceGroups/prod-infrastructure-aks-rg"

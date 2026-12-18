@@ -1,135 +1,38 @@
-
-resource "azurerm_role_assignment" "vault_admin" {
-  scope                 = azurerm_resource_group.this.id
-  role_definition_name  = "Contributor"
-  principal_id          = azuread_group.cluster_admins.object_id
+data "azurerm_key_vault" "this" {
+  for_each            = local.key_vault == null ? {} : { selected = local.key_vault }
+  name                = each.value.name
+  resource_group_name = each.value.resource_group_name
+  lifecycle {
+    postcondition {
+      condition     = self.rbac_authorization_enabled == each.value.rbac_enabled
+      error_message = "Verify the existing vault authorization model."
+    }
+  }
 }
-
-
-resource "azurerm_key_vault" "this" {
-  name                = join("", [local.prefix_cut, "vault"])
-  location            = azurerm_resource_group.this.location
-  resource_group_name = azurerm_resource_group.this.name
-  tenant_id           = data.azurerm_client_config.this.tenant_id
-  sku_name            = "standard"
+locals {
+  vault_roles = local.key_vault == null ? {} : merge({
+    csi = {
+      principal = azurerm_kubernetes_cluster.this.key_vault_secrets_provider[0].secret_identity[0].object_id
+      role      = "Key Vault Secrets User"
+    }
+    }, local.enable_legacy_web_app_routing ? {
+    routing = {
+      principal = azurerm_kubernetes_cluster.this.web_app_routing[0].web_app_routing_identity[0].object_id
+      role      = "Key Vault Certificate User"
+    }
+  } : {})
 }
-
-
-resource "azurerm_key_vault_access_policy" "apim_said" {
-  key_vault_id       = azurerm_key_vault.this.id
-  
-  tenant_id    = data.azurerm_client_config.this.tenant_id
-  object_id    = azurerm_kubernetes_cluster.this.identity[0].principal_id
-  
-  secret_permissions = [
-    "Get",
-    "Set",
-    "Delete",
-    "List",
-    "Purge",
-    "Recover",
-    "Backup",
-    "Restore"
-  ]
-
-  key_permissions = [
-    "Backup",
-    "Create",
-    "Decrypt",
-    "Delete",
-    "Encrypt",
-    "Get",
-    "Import",
-    "List",
-    "Purge",
-    "Recover",
-    "Restore",
-    "Sign",
-    "UnwrapKey",
-    "Update",
-    "Verify",
-    "WrapKey"
-  ]
-
-  certificate_permissions = [
-      "Backup", 
-      "Create", 
-      "Delete", 
-      "DeleteIssuers", 
-      "Get", 
-      "GetIssuers", 
-      "Import", 
-      "List", 
-      "ListIssuers", 
-      "ManageContacts", 
-      "ManageIssuers", 
-      "Purge", 
-      "Recover", 
-      "Restore", 
-      "SetIssuers",
-      "Update"
-  ]
+resource "azurerm_role_assignment" "keyvault" {
+  for_each             = { for k, v in local.vault_roles : k => v if try(local.key_vault.rbac_enabled, false) }
+  scope                = data.azurerm_key_vault.this["selected"].id
+  principal_id         = each.value.principal
+  role_definition_name = each.value.role
 }
-
-
-resource "null_resource" "previous" {}
-
-resource "time_sleep" "wait_60_seconds" {
-  depends_on = [azurerm_key_vault.this]
-
-  create_duration = "60s"
-}
-
-resource "azurerm_key_vault_access_policy" "techteam" {
-  key_vault_id       = azurerm_key_vault.this.id
-  object_id          = azuread_group.cluster_admins.object_id
-  tenant_id          = data.azurerm_client_config.this.tenant_id
-    secret_permissions = [
-      "Get",
-      "Set",
-      "Delete",
-      "List",
-      "Purge",
-      "Recover",
-      "Backup",
-      "Restore"
-    ]
-
-    key_permissions = [
-      "Backup",
-      "Create",
-      "Decrypt",
-      "Delete",
-      "Encrypt",
-      "Get",
-      "Import",
-      "List",
-      "Purge",
-      "Recover",
-      "Restore",
-      "Sign",
-      "UnwrapKey",
-      "Update",
-      "Verify",
-      "WrapKey"
-    ]
-
-    certificate_permissions = [
-        "Backup", 
-        "Create", 
-        "Delete", 
-        "DeleteIssuers", 
-        "Get", 
-        "GetIssuers", 
-        "Import", 
-        "List", 
-        "ListIssuers", 
-        "ManageContacts", 
-        "ManageIssuers", 
-        "Purge", 
-        "Recover", 
-        "Restore", 
-        "SetIssuers",
-        "Update"
-    ]
+resource "azurerm_key_vault_access_policy" "keyvault" {
+  for_each                = { for k, v in local.vault_roles : k => v if !try(local.key_vault.rbac_enabled, false) }
+  key_vault_id            = data.azurerm_key_vault.this["selected"].id
+  tenant_id               = data.azurerm_key_vault.this["selected"].tenant_id
+  object_id               = each.value.principal
+  certificate_permissions = each.key == "routing" ? ["Get"] : []
+  secret_permissions      = ["Get"]
 }

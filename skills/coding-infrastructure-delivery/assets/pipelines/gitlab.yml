@@ -1,0 +1,12 @@
+# Use as the CI entrypoint or include at a reviewed revision with scripts in the checkout.
+stages: [release]
+release_dev:
+  stage: release
+  tags: [replace-scoped-runner]
+  resource_group: dev
+  environment: dev
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_REF_PROTECTED == "true" && $CI_COMMIT_BRANCH'
+      when: manual
+  script:
+    - bash pipelines/deliver.sh dev "$CI_COMMIT_BRANCH" "$CI_COMMIT_SHA"

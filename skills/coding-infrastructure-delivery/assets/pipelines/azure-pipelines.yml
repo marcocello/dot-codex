@@ -1,0 +1,18 @@
+trigger: none
+pr: none
+pool:
+  name: replace-scoped-pool
+stages:
+  - stage: Release
+    condition: and(succeeded(), eq(variables['Build.Reason'], 'Manual'), startsWith(variables['Build.SourceBranch'], 'refs/heads/'))
+    jobs:
+      - deployment: ReleaseDev
+        environment: dev
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                - bash: bash pipelines/deliver.sh dev "${BUILD_SOURCEBRANCH#refs/heads/}" "$BUILD_SOURCEVERSION"
+                  env:
+                    SMOKE_URL: $(healthEndpoint)

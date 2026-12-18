@@ -29,6 +29,7 @@ Set budgets only when supplied. Honor interruptions and limits; never replace an
 - Group related features into a coherent [implementation round](../../docs/harness/coding/rounds.md). Use `implemented` when code and focused checks are finished but shared verification is pending; it releases the claim, not the verification obligation. A finished slice is not a finished application.
 - Diagnose at the real boundary. Repair introduced regressions within the same feature and Goal; use proof rules for test defects. Select affected regressions from changed code and consumers, broadening when justified. Establish evidence before calling a failure pre-existing.
 - Repeated failure needs new evidence or a different repair; retry unchanged only for supported transient causes. Continue independent work while dependent work waits. Do not repeat pending questions or poll unchanged artifacts.
+- When the outcome spans repositories, verify both ends together at the selected revisions. Follow a changed decision through equivalent environments, pipelines and documentation. Identify mismatches and resolve those in scope. Preserve intentional differences. Check the consumer after the last relevant change before relying on an earlier pilot.
 - On interruption, retain one checkpoint with ownership, inputs, attempts, remaining acceptance, runtime and next action. On resumption, recheck source, contracts and runtime rather than treating historical observations as current.
 
 ## Verify And Review

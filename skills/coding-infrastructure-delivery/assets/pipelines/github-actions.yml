@@ -1,0 +1,17 @@
+name: Release dev
+"on": {workflow_dispatch: {}}
+permissions:
+  contents: read
+concurrency: release-dev
+jobs:
+  release:
+    if: github.ref_type == 'branch'
+    environment: dev
+    runs-on: [self-hosted, replace-scoped-runner]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash pipelines/deliver.sh dev "$GITHUB_REF_NAME" "$GITHUB_SHA"
+        env:
+          SMOKE_URL: ${{ vars.HEALTH_ENDPOINT }}

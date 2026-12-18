@@ -1,0 +1,8 @@
+{
+  "branch": "integration",
+  "context": "example-cluster",
+  "server": "https://cluster.example.invalid:443",
+  "namespace": "dev-orders",
+  "registry": "registry.example.invalid",
+  "repository": "orders/api"
+}

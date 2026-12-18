@@ -35,6 +35,7 @@ Select the smallest relevant domain/supporting set alongside the lifecycle skill
 - **React/Next.js implementation:** [coding-frontend](skills/coding-frontend/SKILL.md)
 - **UI design, critique, components, refinement:** [coding-ui-toolkit](skills/coding-ui-toolkit/SKILL.md), plus frontend for implementation
 - **Repository layout/alignment or unknown/broken local setup:** [coding-prepare-environment](skills/coding-prepare-environment/SKILL.md)
+- **Infrastructure ownership, Terraform, Kubernetes and release design:** [coding-infrastructure-delivery](skills/coding-infrastructure-delivery/SKILL.md) for connected architecture and reusable components. Prepare Environment owns repository layout.
 - **Requested commit, commit message, or push:** [coding-commit](skills/coding-commit/SKILL.md); push only on explicit request
 - **Skill creation/editing:** `skill-creator`
 - **Skill inventory changes or reconciliation:** [harness-manage-skills](skills/harness-manage-skills/SKILL.md); `skills.toml` is authoritative

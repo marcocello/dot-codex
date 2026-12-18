@@ -1,12 +1,14 @@
-data "azurerm_subscription" "this" {
+variable "operator_cidr" {
+  type = string
+  validation {
+    condition     = can(cidrnetmask(var.operator_cidr)) && !endswith(var.operator_cidr, "/0")
+    error_message = "Use an approved, restricted IPv4 network."
+  }
 }
-
-data "azurerm_client_config" "this" {
+variable "admin_group_object_id" {
+  type    = string
+  default = null
 }
-
-data "azuread_client_config" "this" {
-}
-
 locals {
   input = {
     stage     = "prod"
@@ -16,21 +18,6 @@ locals {
     location  = "italynorth"
     managedBy = "terraform"
   }
-
   prefix      = join("-", [local.input.stage, local.input.project, local.input.component])
-  prefix_cut       = join("", compact([substr(local.input.stage, 0, 3), substr(local.input.project, 0, 3), substr(local.input.component, 0, 3)]))
   custom_tags = local.input
-}
-
-locals {
-  containerregistry = {
-    name = # add registry name
-    rg   = "prod-infrastructure-containerregistry-rg"
-  }
-}
-
-locals {
-  dns_zones = tomap({
-    # add dns zones
-  })
 }

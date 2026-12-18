@@ -1,0 +1,5 @@
+apiVersion: v2
+name: internal-api
+description: Internal HTTP service released by immutable image digest
+version: 0.1.0
+type: application

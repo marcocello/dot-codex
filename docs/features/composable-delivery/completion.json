@@ -1,0 +1,14 @@
+{
+  "candidate_digest": "8fc1b7a1d55ad8f701e6e9991353e0d5cdf833408d75e51e3a96f9225cf97719",
+  "evidence_digest": "5a6630bf35e33d0e5c0a650f5743ff926dc77ba5533abce6b4c7d6825c5d754b",
+  "feature_dir": "docs/features/composable-delivery",
+  "feature_id": "composable-delivery",
+  "implementer": "01a28880-9c32-7ba2-99ab-eb0b103b8e9d",
+  "proof_run": "docs/features/composable-delivery/proof/runs/20261218T140016278971Z",
+  "receipt_digest": "6b3d53df5f98344b53576cd469e02e364257b649f2a873a3b142ea505cc41da3",
+  "recorded_at": "2026-12-18T14:00:41.270529+00:00",
+  "summary": "Verified local provider composition, mocked platform export, Kustomize and Helm rendering, CI commands for repeat and independent consumers, mismatches and migration failure. Existing AKS and copy regressions passed. Discovery trials sampled behavior with forced selection. No hosted CI or live deployment. The pre-existing checkout-installer inventory gap remains.",
+  "target": "local-provider-schemas-mocked-release",
+  "verdict": "PASS",
+  "version": 1
+}

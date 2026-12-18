@@ -1,0 +1,4 @@
+image: ""
+port: 8080
+replicas: 1
+healthPath: /health

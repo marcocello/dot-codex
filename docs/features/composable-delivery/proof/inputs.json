@@ -1,0 +1,20 @@
+{
+  "scope": [
+    "AGENTS.md",
+    "skills/coding-product-partner",
+    "skills/coding-architecture-deep-dive",
+    "skills/plumber",
+    "skills/coding-design-specs-proof",
+    "skills/coding-implement",
+    "skills/coding-prepare-environment",
+    "skills/coding-infrastructure-delivery",
+    "docs/features/azure-aks-starter/proof/run.sh",
+    "docs/features/azure-aks-starter/proof/starter.tftest.hcl",
+    "docs/features/azure-aks-starter/proof/integrations.tftest.hcl",
+    "docs/features/azure-aks-starter/proof/integrations_override.tf",
+    "docs/features/azure-aks-starter/proof/registry.tftest.hcl",
+    "docs/features/copyable-starter-folders/proof/run.sh",
+    "skills/coding-python-backend/assets/fastapi",
+    "skills/coding-frontend/assets/react-vite"
+  ]
+}

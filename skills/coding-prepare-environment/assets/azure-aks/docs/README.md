@@ -23,14 +23,12 @@ These checks download the Terraform providers and validate both configurations w
 
 Use a state resource group separate from the AKS resource group. Follow the [state bootstrap guide](../prod-terraformstate/README.md) to create a private container in an account with a generated name, or use an existing approved container. Creating and using the storage account can incur Azure charges.
 
-Set the target Azure subscription and enable Entra authentication for the backend before initializing Terraform.
+Select the subscription before initializing Terraform. Both backends use Entra authentication through Azure CLI.
 
 ```sh
 az login
 export ARM_SUBSCRIPTION_ID='<subscription-id>'
 az account set --subscription "$ARM_SUBSCRIPTION_ID"
-export ARM_USE_AZUREAD=true
-export ARM_USE_CLI=true
 ```
 
 Replace `REPLACE_STORAGE_ACCOUNT_NAME` in the [AKS backend](../prod-infrastructure-aks/tf/backend.tf) and the [registry backend](../prod-infrastructure-containerregistry/backend.tf) with the account name printed by `deploy.sh`. Both roots use the `prod-terraformstate-rg` resource group and `tfstate` container. The keys are `prod-infrastructure-aks` and `prod-infrastructure-containerregistry`. If you use another state store, match its settings and keep a distinct key per root.

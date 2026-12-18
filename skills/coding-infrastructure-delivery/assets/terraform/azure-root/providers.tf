@@ -1,8 +1,8 @@
 terraform {
   required_providers {
     azurerm = {
-      source = "hashicorp/azurerm"
-      # Add the target project's supported version constraint before initialization.
+      source  = "hashicorp/azurerm"
+      version = "~> 4.81"
     }
   }
 }

@@ -1,0 +1,12 @@
+# Namespace owner installs this role and binds a separately selected deployer.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: service-release
+rules:
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["get", "watch", "list", "patch", "create"]
+  - apiGroups: [""]
+    resources: ["services"]
+    verbs: ["get", "patch", "create"]

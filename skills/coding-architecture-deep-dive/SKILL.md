@@ -39,6 +39,8 @@ Infer from repository artifacts first. Ask only when a missing answer can change
    - Identify synchronous/asynchronous transitions, queues, locks, caches, persistence, and provider calls.
    - Note coupling, cycles, fan-in/fan-out, and lifecycle ownership.
 
+   For a cross-repository decision, trace the same consumer across owners. Compare options on first use, adding another consumer, routine operation and recovery. Count manual steps, extra services and trust changes alongside implementation effort. For infrastructure use [architecture selection](../coding-infrastructure-delivery/references/architecture-selection.md).
+
 3. Inventory decisions and assumptions
    - Identify choices affecting performance, reliability, security, operability, evolvability, testability, or cost.
    - Separate explicit decisions from accidental implementation shape.

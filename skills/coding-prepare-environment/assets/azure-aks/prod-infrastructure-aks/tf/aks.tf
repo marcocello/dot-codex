@@ -1,44 +1,44 @@
 resource "azurerm_kubernetes_cluster" "this" {
-  name                = lower(join("-", [local.prefix, "aks"]))
-  location            = azurerm_resource_group.this.location
-  resource_group_name = azurerm_resource_group.this.name
-  dns_prefix          = "aks"
+  name                    = lower(local.prefix)
+  location                = azurerm_resource_group.this.location
+  resource_group_name     = azurerm_resource_group.this.name
+  dns_prefix              = local.prefix
+  local_account_disabled  = true
+  private_cluster_enabled = false
 
+  api_server_access_profile {
+    authorized_ip_ranges = [var.operator_cidr]
+  }
   default_node_pool {
-    name                        = lower(join("", [local.prefix_cut, "aks"]))
+    name                        = "system"
     vm_size                     = "Standard_D4s_v5"
     temporary_name_for_rotation = "temppool"
     vnet_subnet_id              = azurerm_subnet.aks.id
-    auto_scaling_enabled        = "false"
-    node_count                  = "1"
-    os_disk_size_gb             = 100
-    max_pods                    = 50
+    node_count                  = 2
   }
-
-  web_app_routing {
-    dns_zone_ids = [for zone in values(data.azurerm_dns_zone.these) : zone.id]
+  network_profile {
+    network_plugin      = "azure"
+    network_plugin_mode = "overlay"
+    pod_cidr            = "10.244.0.0/16"
   }
-  node_resource_group = lower(join("_", [local.prefix,"mc-rg"]))
-  
-  azure_policy_enabled = true
-
-  # oms_agent {
-  #   log_analytics_workspace_id = azurerm_log_analytics_workspace.this.id
-  # }
-
   identity {
     type = "SystemAssigned"
   }
-
-  key_vault_secrets_provider {
-    secret_rotation_enabled = true
-  }
-
   azure_active_directory_role_based_access_control {
-    tenant_id               = data.azurerm_client_config.this.tenant_id
-    admin_group_object_ids  = [azuread_group.cluster_admins.object_id]
-    azure_rbac_enabled      = true
+    admin_group_object_ids = [local.admin_group_object_id]
+    azure_rbac_enabled     = true
   }
-
-  tags              = local.custom_tags
+  dynamic "web_app_routing" {
+    for_each = local.enable_legacy_web_app_routing ? [1] : []
+    content {
+      dns_zone_ids = [for zone in data.azurerm_dns_zone.these : zone.id]
+    }
+  }
+  dynamic "key_vault_secrets_provider" {
+    for_each = local.key_vault[*]
+    content {
+      secret_rotation_enabled = true
+    }
+  }
+  tags = local.custom_tags
 }

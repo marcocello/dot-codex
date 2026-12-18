@@ -1,24 +1,26 @@
 ---
 name: coding-infrastructure-delivery
-description: Prepare or review coherent Terraform, Kubernetes, and CI/CD configurations for application delivery, with Azure and DigitalOcean patterns. Use for infrastructure, release pipelines, or deployment configuration; operational incidents remain with runtime operations.
+description: Design, prepare or review infrastructure and release paths across repositories. Compose Terraform, Kubernetes and CI/CD assets for new or existing platforms, including Azure, DigitalOcean, GitLab, Azure Pipelines and GitHub Actions. Route running incidents to runtime operations.
 ---
 
 # Infrastructure delivery
 
-Use the existing project and user-selected references as authority. Before writing, identify the actual frontend and backend runtimes, environment, provider, state and DNS owners, cluster, registry, release trigger, and any fixed project conventions. Inspect the relevant examples and existing configuration together. Ask only for consequential decisions that cannot be resolved from context; keep user decisions distinct from recommendations.
+Start from what the operator or developer should be able to do. For a new integration or a material design change, use [architecture selection](references/architecture-selection.md) with [Product Partner](../coding-product-partner/SKILL.md). Investigate before asking. Resolve consequential choices before building their dependent parts. For a settled change, go directly to the affected pattern.
 
-Build one coherent path from source through build, artifact, infrastructure, routing, secrets, and the running application. Carry hosting and release decisions across Terraform, Kubernetes, DNS and pipelines, including concurrent work. Check actual framework requirements before selecting a hosting template. A reference project is a pattern, not permission to reproduce its resources, identifiers, secrets, destructive commands or deployment triggers. Preserve existing state roots and resource addresses; handle address changes through an explicitly authorized migration.
+Trace source → build → published artifact → runtime → consumer across the actual repositories. Use the existing configuration and accepted decisions as authority. Compare the last successful run with the proposed path. A job that ran Docker over SSH tells you little about the runner's local capabilities. Look for an existing owner before adding resources, states, credentials or services.
 
-Read only the relevant pattern:
+## Select and extend
 
-- Terraform on Azure or DigitalOcean: [Terraform patterns](references/terraform.md), including the provider starters bundled with this skill.
-- Kubernetes and rollout: [Kubernetes patterns](references/kubernetes.md).
-- Build, publish, and deployment automation: [Pipeline patterns](references/pipelines.md).
+Use the relevant files in the [composition guide](references/composition.md). These are editable pieces. Preserve working interfaces, resource addresses and state. Extend the pieces or design a different combination when requirements exceed an example. Check current provider schemas and authoritative platform documentation for unfamiliar behavior.
 
-For another provider or CI platform, inspect the existing project and authoritative provider documentation, adapt the same ownership and verification approach, and state what remains unverified. Never assume a cloud feature, pricing, or compatibility from another provider.
+- [Terraform](references/terraform.md) covers existing resources, new provisioning, state, identities and provider-specific choices.
+- [Kubernetes](references/kubernetes.md) covers workloads, routing, storage, permissions, migration and rollout.
+- [Pipelines](references/pipelines.md) covers CI selection, runner compatibility, reusable release steps and verification.
 
-## Verify and hand off
+[Prepare Environment](../coding-prepare-environment/SKILL.md) owns placement and defaults. Follow explicit platform choices. Keep client identifiers, secrets and deployment permissions out of reusable examples. A reference supplies techniques and conventions. It grants no authority to copy credentials or activate operations.
 
-Check the adapted configuration for actual selected resources, cross-file consistency, references, ownership, credentials and release activation. Distinguish formatting/schema and mocked tests from an authorized real plan, and both from a deployed user journey. A disabled resource can be useful in a draft, but prominently identify what an apply would and would not create. A passing no-op plan is not proof of the intended infrastructure. When deployment is authorized, verify the target rollout and the user-facing path, including DNS, TLS and API connectivity when applicable. Clearly report remaining placeholders and the next activation owner.
+## Verify the outcome
 
-Writing configurations does not authorize publishing, applying, mutating cloud resources, changing DNS or cluster state, or migrating state. Never place real secrets in templates, logs, source control, or chat; follow the selected secret management approach. Confirm the target and applicable authorization before external mutation.
+Check the effective CI entrypoint, trigger and runner, then the intended Terraform actions, artifact digest and rendered destination together. Use the [local release check](references/composition.md#check-a-release) where applicable. A disabled resource or empty plan can leave a requirement unfulfilled. Check what changes on a second run and what survives failure. For authorized releases verify the deployed digest, routing, TLS, dependencies and a real consumer action. Recheck a fresh consumer if onboarding changed after the pilot.
+
+Explain the path in terms the operator uses. State what happens on the next push or apply, what you observed, remaining gaps and who owns any manual action. Separate local checks, live observation and actual deployment. Continue authorized work. Writing files alone never authorizes publishing, provisioning, state migration, DNS changes or cluster writes.

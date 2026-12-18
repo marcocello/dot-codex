@@ -396,6 +396,15 @@
       "owner": null,
       "proof_run": "docs/features/copyable-starter-folders/proof/runs/20261209T173456043675Z",
       "notes": ""
+    },
+    {
+      "id": "composable-delivery",
+      "feature_dir": "docs/features/composable-delivery",
+      "priority": 74,
+      "status": "done",
+      "owner": null,
+      "proof_run": "docs/features/composable-delivery/proof/runs/20261218T140016278971Z",
+      "notes": "Local composition and simulated release verified. Discovery trial boundaries in evaluation.md."
     }
   ]
 }

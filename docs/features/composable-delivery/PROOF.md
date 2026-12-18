@@ -1,0 +1,9 @@
+# Local composition proof
+
+Run `docs/features/composable-delivery/proof/run.sh` from the harness under Python 3 with PyYAML, Terraform and kubectl. Use provider packages or a local Terraform mirror. The proof copies source into disposable roots, validates provider combinations, renders two service configurations with Kustomize and runs the delivery command with mismatched inputs and a failing Kubernetes migration. Inspect the emitted objects and command order. Check that the ordinary path waits for the rollout and checks the consumer. The existing AKS regression exercises new provisioning and optional integrations with mocked providers.
+
+The cluster client for release writes and the health endpoint use local doubles. Rendering uses real kubectl. Cloud services, identity grants, image publication, CI parsing by hosted platforms, production access and live deployments are outside this proof. Compare separate agent trials against the user journey in the feature. Retain the versions, answers and observations with the assessment. Single trials demonstrate possibilities only.
+
+Use Bash, jq and Git for the CI handoff. The builder double supplies a Buildx metadata file. The actual scripts run against a first service, the same service again and a second service. An independent target mismatch must stop before publication. A stale Deployment digest must prevent a successful health verdict. An additional mocked Azure lookup checks the named delivery output against the consumer example. The layout check must distinguish accepted tooling from accidental deployment entries. Run `bash docs/features/composable-delivery/proof/helm.sh` separately with Helm to verify a second assembly and rejection of mutable tags.
+
+The proof reads the actual GitLab, Azure Pipelines and GitHub Actions command fields and executes them with simulated CI event variables. The [trial assessment](evaluation.md) compares the discovery and adaptation behavior separately.

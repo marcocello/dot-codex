@@ -2,7 +2,7 @@
 
 Use this reference after the shared [Terraform conventions](terraform.md) when the requested target is DigitalOcean. Keep the same `deployments/<environment>/tf` roots, fixed `local.input` metadata, naming helpers, `this` labels, file separation, and `terraform fmt` formatting. This is an adaptation of Marco's Azure structure, not a convention observed in the source repositories.
 
-The bundled [DigitalOcean root](../assets/terraform/digitalocean-root) contains:
+The bundled [DigitalOcean root](../../coding-infrastructure-delivery/assets/terraform/digitalocean-root) contains:
 
 | File | Responsibility |
 | --- | --- |

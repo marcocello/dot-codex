@@ -70,7 +70,7 @@ Add descriptive files for distinct capabilities when needed. reference project's
 
 ## Internal style
 
-Use the bundled [Azure root](../assets/terraform/azure-root) as an editable starting point. Its `main.tf` preserves the observed order: shared data sources, naming locals, then `local.input`. Terraform resolves references independently of that textual order.
+Use the bundled [Azure root](../../coding-infrastructure-delivery/assets/terraform/azure-root) as an editable starting point. Its `main.tf` preserves the observed order: shared data sources, naming locals, then `local.input`. Terraform resolves references independently of that textual order.
 
 - Define configuration values and derived settings with `locals`. Keep `input` keys in the observed order: `stage`, `project`, `component`, `service`, `cloud`, `location`, `managedBy`, `owner`. Use separate local maps for other settings. Do not introduce `variable` blocks, `var.*` references, `variables.tf`, tfvars, or `TF_VAR_*` workflows, including for configurable settings. Pass local values to external module arguments when needed. Preserve existing interfaces unless their migration is authorized.
 - Provider and backend credential environment variables are authentication, not Terraform input variables. Keep that authentication flow and never put secret values in locals. Backend configuration retains literal values because it cannot reference locals.

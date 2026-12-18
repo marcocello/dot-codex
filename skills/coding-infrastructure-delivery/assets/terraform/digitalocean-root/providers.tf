@@ -1,8 +1,8 @@
 terraform {
   required_providers {
     digitalocean = {
-      source = "digitalocean/digitalocean"
-      # Add the target project's supported version constraint before initialization.
+      source  = "digitalocean/digitalocean"
+      version = "~> 2.104"
     }
   }
 }

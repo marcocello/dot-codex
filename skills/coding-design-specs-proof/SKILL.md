@@ -27,6 +27,8 @@ A request to create a feature spec, including “crea spec,” asks for the spec
 - Resolve pivotal engineering assumptions before relying on them. A provider fake follows an evidenced contract; writing the fake does not establish that contract. Keep unavailable real boundaries explicit rather than narrow the promise.
 - Check coverage against the original outcome, including necessary negatives. Setup checks establish runnable machinery, not successful application behavior.
 
+For delivery changes, include the consumer of the infrastructure output. When onboarding or reuse is promised, exercise a fresh consumer and a repeat release, including a failed dependency before rollout. Select checks against the actual environments and trust boundaries. Distinguish an existing prepared namespace from a first deployment and a successful build from a reachable service.
+
 Register useful drafts through [status mechanics](../../docs/harness/coding/status.md). Mark ready when the outcome and authority are clear, consequential choices are resolved, assumptions are justified and acceptance coverage is executable. Exploration needs no package or confirmation round.
 
 Specification work ends with the spec and proof without starting a Goal. An authorized build continues through [Implement](../coding-implement/SKILL.md), which owns its scoped Goal and delivery without renewed approval.

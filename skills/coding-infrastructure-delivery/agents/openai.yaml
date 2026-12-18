@@ -1,0 +1,4 @@
+interface:
+  display_name: "CODING | Infrastructure Delivery"
+  short_description: "Plan Terraform, Kubernetes, and release pipelines"
+  default_prompt: "Use $coding-infrastructure-delivery to prepare or review the infrastructure and release configuration for this application."

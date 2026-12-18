@@ -19,6 +19,7 @@
 - Before building a new product or a materially changed journey, use [Product Partner](skills/coding-product-partner/SKILL.md#discover-and-decide) to resolve open product decisions with the user. For UI work from supplied HTML, check [reference coverage](skills/coding-ui-toolkit/SKILL.md#check-html-reference-coverage) before implementing dependent screens.
 
 - **Surrounding workflow, adjacent improvements and unclear outcomes, across work types:** [coding-product-partner](skills/coding-product-partner/SKILL.md); establish the outcome and carry authorized slices forward
+- **Find and combine existing tools, libraries, and services:** [plumber](skills/plumber/SKILL.md); research standalone or during discovery when the available options could change the proposed solution
 - **Create a feature spec and its executable acceptance proof:** [coding-design-specs-proof](skills/coding-design-specs-proof/SKILL.md). A request such as “crea spec” includes both deliverables. Use this skill for standalone proof requests too.
 - **Implement a scoped feature set, including drafts needing preparation:** [coding-implement](skills/coding-implement/SKILL.md)
 - **Known defect or small maintenance:** [coding-repair](skills/coding-repair/SKILL.md); distinguish standalone from reopened feature

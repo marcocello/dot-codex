@@ -1,0 +1,4 @@
+interface:
+  display_name: "CODING | Plumber"
+  short_description: "Find and combine existing software tools and libraries"
+  default_prompt: "Use $plumber to find existing tools for this outcome and recommend how they can work together."

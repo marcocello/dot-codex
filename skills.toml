@@ -258,3 +258,8 @@ path = "coding-infrastructure-delivery"
 name = "harness-review-interactions"
 kind = "owned"
 path = "harness-review-interactions"
+
+[[skills]]
+name = "plumber"
+kind = "owned"
+path = "plumber"

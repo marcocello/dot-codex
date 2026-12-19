@@ -3,8 +3,11 @@ set -euo pipefail
 root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 case "${1:-}" in
   --print-env) printf 'export CODEX_HOME=%q\n' "$root"; exit 0 ;;
+  --slab)
+    [[ $# == 2 ]] || { printf 'Usage: ./install.sh --slab "Shortcut name"\n' >&2; exit 2; }
+    exec python3 "$root/scripts/install_slab.py" "$2" ;;
   --help|-h)
-    printf '%s\n' 'Usage: ./install.sh [--print-env]' \
+    printf '%s\n' 'Usage: ./install.sh [--print-env | --slab "Shortcut name"]' \
       'Link this checkout to ~/.codex and expose its skills. No downloads or account setup.' \
       'Existing unrelated directories and configuration are preserved.' \
       'For the current shell: eval "$(./install.sh --print-env)"'

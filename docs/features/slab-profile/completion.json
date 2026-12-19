@@ -1,0 +1,14 @@
+{
+  "candidate_digest": "e54530d5cefad5b63eec6414e9a29b0ce9e2226f1968b17184aa2193dbdebe3e",
+  "evidence_digest": "457cccd7d56ee1cd07e18ffe10dbf49a1e77c55b7eb17989681081022e9f492a",
+  "feature_dir": "docs/features/slab-profile",
+  "feature_id": "slab-profile",
+  "implementer": "01a28ad6-b8e6-71e2-94e8-55a185912dc3",
+  "proof_run": "docs/features/slab-profile/proof/runs/20261219T123924963945Z",
+  "receipt_digest": "04db1bfd7ad02018b8efca037c12f6ab5229da1d766041d3b19c9b71ada1a472",
+  "recorded_at": "2026-12-19T12:40:52.464663+00:00",
+  "summary": "A-C passed in disposable macOS homes. The installed Slab clone loaded the shared kernel and inventory. Codex reported all personal skills and distinct signed-in accounts. Authenticated services and running conversations were left intact. The repository gate separately reports missing historical checkout-installer files. Partial capture.",
+  "target": "macos-local",
+  "verdict": "PASS",
+  "version": 1
+}

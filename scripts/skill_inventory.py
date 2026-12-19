@@ -18,7 +18,14 @@ from typing import Any
 from urllib.request import Request, urlopen
 import uuid
 
-import tomllib
+try:
+    import tomllib
+except ModuleNotFoundError:
+    # Desktop shells can select Apple's Python 3.9 even with Homebrew installed.
+    python = Path(__file__).resolve().parents[1] / ".venv/bin/python"
+    if __name__ == "__main__" and python.is_file() and Path(sys.executable) != python:
+        os.execv(python, [str(python), *sys.argv])
+    raise SystemExit("Skill inventory requires Python 3.11 or later.") from None
 
 
 METADATA_FILE = ".codex-skill-source.json"
@@ -39,7 +46,14 @@ class InventoryError(Exception):
 
 
 def default_codex_home() -> Path:
-    return Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")).expanduser()
+    home = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")).expanduser()
+    # A Slab profile shares the inventory and skill sources. Plugin commands
+    # still inherit the caller's own CODEX_HOME.
+    manifest = home / "skills.toml"
+    checkout = Path(__file__).resolve().parents[1]
+    if manifest.is_symlink() and manifest.resolve() == checkout / "skills.toml":
+        return checkout
+    return home
 
 
 def safe_relative(value: object) -> bool:

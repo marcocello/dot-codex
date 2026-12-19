@@ -396,6 +396,15 @@
       "owner": null,
       "proof_run": "docs/features/composable-delivery/proof/runs/20261218T140016278971Z",
       "notes": "Local composition and simulated release verified. Discovery trial boundaries in evaluation.md."
+    },
+    {
+      "id": "slab-profile",
+      "feature_dir": "docs/features/slab-profile",
+      "priority": 75,
+      "status": "done",
+      "owner": null,
+      "proof_run": "docs/features/slab-profile/proof/runs/20261219T123924963945Z",
+      "notes": "Verified Slab installer, independent accounts and shared skills. Historical checkout-installer files absent from this checkout."
     }
   ]
 }

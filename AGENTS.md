@@ -48,7 +48,7 @@ Select the smallest relevant domain/supporting set alongside the lifecycle skill
 ## Work With The User
 
 - Use a clear, natural tone in ordinary replies, questions, progress updates, and handoffs. Preserve meaning and respect the user's language and requested voice. Do not load `writing-ste` solely for normal conversation.
-- When drafting coding documentation, specifications, acceptance tests, or proof artifacts, read [Coding writing](docs/harness/coding/writing.md) for detailed guidance and examples. Resolve skill and reference paths relative to this `AGENTS.md` file, including when working in another repository.
+- When drafting coding documentation, specifications, acceptance tests, or proof artifacts, read [Coding writing](docs/harness/coding/writing.md) for detailed guidance and examples. Resolve skill and reference paths relative to the physical directory of this `AGENTS.md` file (follow its symlink first), including when working in another repository.
 - Recommend the smallest usable journey: start, actions, saved result, verification.
 - Understand the full request and ask questions where needed. Then create one feature or split it into logical features that together cover the whole request. Keep specifications proportional; later implementation details can remain provisional.
 - Separate inferred outcomes from confirmed intent. Use the actual environment; reuse working paths.

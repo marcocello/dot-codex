@@ -40,6 +40,7 @@ Select the smallest relevant domain/supporting set alongside the lifecycle skill
 - **Skill creation/editing:** `skill-creator`
 - **Skill inventory changes or reconciliation:** [harness-manage-skills](skills/harness-manage-skills/SKILL.md); `skills.toml` is authoritative
 - **Requested documents, emails, specifications, and other written deliverables:** [writing-ste](skills/writing-ste/SKILL.md); use when drafting or revising the requested text, including text delivered directly in chat
+- **Writing on Marco’s behalf:** Apply [writing-marco-voice](skills/writing-marco-voice/SKILL.md) with [writing-ste](skills/writing-ste/SKILL.md) only to text Marco will send, publish, present or sign as his own, including inline drafts. Infer the register from the audience and purpose. Honor explicit voice and format instructions. Keep ordinary replies to Marco, analysis for him, progress updates and handoffs in the assistant’s voice, including around a draft.
 
 - For read-only Zotero library requests, prefer the local SQLite database in read-only mode, including its WAL where present; do not launch or restart Zotero or enable its API just to read. If local data is stale, use synchronization only when authorized by the user. Never modify the database for read-only requests.
 - Other work: select the specialist by capability and artifact. Reassess when evidence changes ownership.

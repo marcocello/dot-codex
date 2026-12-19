@@ -263,3 +263,8 @@ path = "harness-review-interactions"
 name = "plumber"
 kind = "owned"
 path = "plumber"
+
+[[skills]]
+name = "writing-marco-voice"
+kind = "owned"
+path = "writing-marco-voice"

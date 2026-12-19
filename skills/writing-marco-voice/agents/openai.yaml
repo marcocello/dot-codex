@@ -1,0 +1,4 @@
+interface:
+  display_name: "Marco’s Writing Voice"
+  short_description: "Draft in Marco’s voice for a specific reader"
+  default_prompt: "Use $writing-marco-voice to turn my notes into a message I can send to a colleague."
